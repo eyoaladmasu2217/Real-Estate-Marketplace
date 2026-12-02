@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber'
 import { ContactShadows, Html, OrbitControls } from '@react-three/drei'
 import {
   Armchair,
+  Box,
   Building2,
   House,
   Moon,
