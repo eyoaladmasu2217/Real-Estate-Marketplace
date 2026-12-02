@@ -58,9 +58,9 @@ export function paymentHeadline(property) {
     return `${property.payment.advanceMonths || 3} months’ advance`
   }
   if (property.payment.installmentMonths > 0) {
-    return `${property.payment.downPaymentPct}% down • ${property.payment.installmentMonths} months`
+    return `Illustrative: ${property.payment.downPaymentPct}% down • ${property.payment.installmentMonths} months`
   }
-  return `${property.payment.downPaymentPct}% down`
+  return `Illustrative: ${property.payment.downPaymentPct}% down`
 }
 
 export function scoreLabel(score) {

@@ -38,37 +38,37 @@ function LawyerCard({ lawyer, onContact }) {
             {lawyer.verified ? <BadgeCheck className="h-4 w-4 shrink-0 text-brand-600" /> : null}
           </div>
           <p className="truncate text-xs text-ink-500">{lawyer.title}</p>
-          <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-ink-500">
-            <Building className="h-3 w-3 shrink-0 text-ink-400" /> {lawyer.firm}
+          <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-ink-500">
+            <Building className="h-3 w-3 shrink-0 text-ink-500" /> {lawyer.firm}
           </p>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gold-100 px-2 py-1 text-[10px] font-bold text-gold-700">
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gold-100 px-2 py-1 text-xs font-bold text-gold-700">
           <Star className="h-3 w-3 fill-gold-500 text-gold-500" /> {lawyer.rating}
         </span>
       </div>
 
-      <p className="mt-3 line-clamp-3 text-[11px] leading-relaxed text-ink-500">{lawyer.bio}</p>
+      <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-ink-500">{lawyer.bio}</p>
 
       <div className="mt-3 flex flex-wrap gap-1.5">
         {lawyer.specialties.map((item) => (
-          <span key={item} className="chip text-[10px]">
+          <span key={item} className="chip text-xs">
             <Scale className="h-3 w-3" /> {item}
           </span>
         ))}
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-2 text-[10px] text-ink-500">
+      <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-ink-500">
         <span className="flex items-center gap-1.5">
-          <Briefcase className="h-3.5 w-3.5 text-ink-400" /> {lawyer.experience} yrs experience
+          <Briefcase className="h-3.5 w-3.5 text-ink-500" /> {lawyer.experience} yrs experience
         </span>
         <span className="flex items-center gap-1.5">
-          <MapPin className="h-3.5 w-3.5 text-ink-400" /> {lawyer.location}
+          <MapPin className="h-3.5 w-3.5 text-ink-500" /> {lawyer.location}
         </span>
         <span className="flex items-center gap-1.5">
-          <CalendarClock className="h-3.5 w-3.5 text-ink-400" /> {lawyer.consultationFee}
+          <CalendarClock className="h-3.5 w-3.5 text-ink-500" /> {lawyer.consultationFee}
         </span>
         <span className="flex items-center gap-1.5">
-          <Scale className="h-3.5 w-3.5 text-ink-400" /> {lawyer.reviews} reviews
+          <Scale className="h-3.5 w-3.5 text-ink-500" /> {lawyer.reviews} reviews
         </span>
       </div>
 
@@ -134,7 +134,6 @@ export default function Lawyers() {
         <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-gold-500/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 right-1/4 h-72 w-72 rounded-full bg-brand-500/15 blur-3xl" />
         <div className="container-x relative">
-          <p className="eyebrow text-brand-300">Independent legal cover</p>
           <h1 className="display-1 mt-3 max-w-3xl text-balance">
             A lawyer on your side before you sign anything.
           </h1>
@@ -154,7 +153,7 @@ export default function Lawyers() {
         <div className="container-x">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative w-full sm:max-w-xs">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
               <input
                 className="input pl-10"
                 placeholder="Search by name, firm or area"
@@ -209,7 +208,7 @@ export default function Lawyers() {
             </div>
           )}
 
-          <div className="mt-8 rounded-2xl border border-gold-200 bg-gold-100 p-5 text-[11px] leading-relaxed text-gold-700">
+          <div className="mt-8 rounded-2xl border border-gold-200 bg-gold-100 p-5 text-xs leading-relaxed text-gold-700">
             <span className="font-semibold">Good to know:</span> the developer’s lawyer represents the
             developer, not you. An independent lawyer verifies the title, reviews the contract and
             explains the taxes before any money changes hands. Fees shown are indicative consultation

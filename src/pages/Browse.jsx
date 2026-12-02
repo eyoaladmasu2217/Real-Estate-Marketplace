@@ -175,7 +175,6 @@ export default function Browse() {
         <div className="container-x py-7">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow">Addis Ababa marketplace</p>
               <h1 className="display-2 mt-2">{title}</h1>
               <p className="mt-2 text-sm text-ink-500">
                 <span className="font-semibold text-ink-800">{filtered.length}</span> verified{' '}
@@ -235,7 +234,7 @@ export default function Browse() {
               </div>
 
               <div className="relative min-w-[180px] flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
                 <input
                   value={keyword}
                   onChange={(event) => update({ q: event.target.value })}
@@ -316,7 +315,7 @@ export default function Browse() {
             {(showFilters || activeFilterCount > 0) && (
               <div className="mt-3 border-t border-ink-200/70 pt-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-500">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-ink-500">
                     Must-haves
                   </span>
                   {features.map((feature) => {
@@ -327,7 +326,7 @@ export default function Browse() {
                         key={feature.id}
                         type="button"
                         onClick={() => toggleFeature(feature.id)}
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-medium transition ${
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs font-medium transition ${
                           active
                             ? 'border-brand-600 bg-brand-700 text-white'
                             : 'border-ink-200 bg-white text-ink-600 hover:border-ink-300 hover:text-ink-900'
@@ -342,7 +341,7 @@ export default function Browse() {
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-500">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-ink-500">
                     Minimum area
                   </span>
                   {['', '80', '100', '130', '160'].map((value) => (
@@ -350,7 +349,7 @@ export default function Browse() {
                       key={value || 'any'}
                       type="button"
                       onClick={() => update({ minArea: value })}
-                      className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
+                      className={`rounded-full border px-2.5 py-1 text-xs font-medium transition ${
                         minArea === value
                           ? 'border-ink-900 bg-ink-900 text-white'
                           : 'border-ink-200 bg-white text-ink-600 hover:border-ink-300'
@@ -368,6 +367,7 @@ export default function Browse() {
 
       <section className="section">
         <div className="container-x">
+          <h2 className="sr-only">Property results</h2>
           {view === 'map' ? (
             <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
               <div className="grid gap-5 sm:grid-cols-2">
@@ -379,7 +379,7 @@ export default function Browse() {
                 <div className="overflow-hidden rounded-2xl border border-ink-100 bg-white p-1.5 shadow-sm">
                   <PropertyMap properties={filtered} height={520} />
                 </div>
-                <p className="mt-2 px-1 text-[11px] text-ink-400">
+                <p className="mt-2 px-1 text-xs text-ink-500">
                   {filtered.length} homes · click a price pin to preview the listing
                 </p>
               </div>
@@ -394,7 +394,7 @@ export default function Browse() {
 
           {filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-ink-200 bg-white px-6 py-16 text-center">
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-sand-100 text-ink-400">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-sand-100 text-ink-500">
                 <Search className="h-5 w-5" />
               </span>
               <h2 className="mt-4 font-display text-xl font-semibold text-ink-900">

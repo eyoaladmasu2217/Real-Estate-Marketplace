@@ -108,16 +108,16 @@ export default function PropertyMap({
                   <p className="font-display text-sm font-bold text-ink-950">
                     {formatPrice(property)}
                   </p>
-                  <p className="mt-0.5 line-clamp-1 text-[11px] font-medium text-ink-700">
+                  <p className="mt-0.5 line-clamp-1 text-xs font-medium text-ink-700">
                     {property.title}
                   </p>
-                  <p className="mt-0.5 text-[10px] text-ink-500">
+                  <p className="mt-0.5 text-xs text-ink-500">
                     {property.location.area} · {property.bedrooms} bed · {property.bathrooms} bath ·{' '}
                     {property.area} m²
                   </p>
                   <Link
                     to={`/property/${property.id}`}
-                    className="mt-2 inline-flex text-[11px] font-semibold text-brand-700 hover:text-brand-800"
+                    className="mt-2 inline-flex text-xs font-semibold text-brand-700 hover:text-brand-800"
                   >
                     View home & 3D tour →
                   </Link>

@@ -101,7 +101,7 @@ function ContactModal({ request, sent, setSent, onClose }) {
               <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-500/20 blur-2xl" />
               <div className="absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-gold-500/10 blur-2xl" />
               <div className="relative">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-300">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">
                   Connect with Betach
                 </p>
                 <div className="mt-5 flex items-center gap-3">
@@ -126,7 +126,7 @@ function ContactModal({ request, sent, setSent, onClose }) {
 
                 {request.context ? (
                   <div className="mt-5 rounded-2xl bg-white/10 p-3 text-xs text-ink-100 ring-1 ring-white/10">
-                    <span className="block text-[10px] uppercase tracking-wider text-ink-300">
+                    <span className="block text-xs uppercase tracking-wider text-ink-300">
                       Regarding
                     </span>
                     {request.context}
@@ -183,7 +183,7 @@ function ContactModal({ request, sent, setSent, onClose }) {
               ) : (
                 <form onSubmit={submit} className="space-y-4">
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-700">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">
                       {request.intent || 'Send a message'}
                     </p>
                     <h3 className="mt-1 font-display text-xl font-semibold text-ink-900">
@@ -242,7 +242,7 @@ function ContactModal({ request, sent, setSent, onClose }) {
                   <button type="submit" className="btn btn-primary w-full">
                     Send request
                   </button>
-                  <p className="text-center text-[11px] leading-relaxed text-ink-400">
+                  <p className="text-center text-xs leading-relaxed text-ink-500">
                     By sending, you agree to be contacted by the selected professional. Betach does
                     not charge buyers for introductions.
                   </p>

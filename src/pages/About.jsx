@@ -84,7 +84,6 @@ export default function About() {
         <div className="pointer-events-none absolute -bottom-32 left-1/4 h-80 w-80 rounded-full bg-gold-500/10 blur-3xl" />
         <div className="container-x relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
-            <p className="eyebrow text-brand-300">About Betach</p>
             <h1 className="display-1 mt-3 text-balance">
               Real estate in Addis, with the details that actually decide a home.
             </h1>
@@ -129,7 +128,7 @@ export default function About() {
             ].map(([value, label]) => (
               <div key={label} className="rounded-2xl border border-white/10 bg-white/5 p-4">
                 <p className="font-display text-3xl font-bold text-white">{value}</p>
-                <p className="mt-1 text-[11px] text-ink-300">{label}</p>
+                <p className="mt-1 text-xs text-ink-300">{label}</p>
               </div>
             ))}
           </div>
@@ -148,13 +147,15 @@ export default function About() {
               const Icon = pillar.icon
               return (
                 <div key={pillar.title} className="card p-5">
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-700">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-3 font-display text-base font-semibold text-ink-950">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-ink-500">{pillar.body}</p>
+                  <div className="flex items-center gap-3">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-display text-base font-semibold text-ink-950">
+                      {pillar.title}
+                    </h3>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-500">{pillar.body}</p>
                 </div>
               )
             })}
@@ -171,11 +172,11 @@ export default function About() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((item) => (
               <div key={item.step} className="relative rounded-2xl border border-ink-100 bg-white p-5">
-                <span className="font-display text-3xl font-bold text-brand-200">{item.step}</span>
+                <span className="font-display text-3xl font-bold text-brand-600">{item.step}</span>
                 <h3 className="mt-2 font-display text-sm font-semibold text-ink-950">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-ink-500">{item.body}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-500">{item.body}</p>
               </div>
             ))}
           </div>
@@ -203,7 +204,7 @@ export default function About() {
                   </span>
                   <div>
                     <p className="text-xs font-semibold text-ink-900">{title}</p>
-                    <p className="mt-0.5 text-[11px] leading-relaxed text-ink-500">{body}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-ink-500">{body}</p>
                   </div>
                 </div>
               ))}
@@ -214,7 +215,7 @@ export default function About() {
             <div className="rounded-2xl bg-ink-950 p-6 text-white">
               <Sparkles className="h-5 w-5 text-brand-300" />
               <p className="mt-2 font-display text-lg font-semibold">Our promise</p>
-              <p className="mt-2 text-[11px] leading-relaxed text-ink-300">
+              <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink-300">
                 We do not sell listings, take a cut of legal fees or hide the downsides of a
                 building. The goal is a buyer who walks into a viewing already knowing the floor,
                 the payment plan and the paperwork.
@@ -222,7 +223,7 @@ export default function About() {
             </div>
             <div className="rounded-2xl border border-gold-200 bg-gold-100 p-5 text-gold-700">
               <p className="font-display text-sm font-semibold">A prototype, clearly labelled</p>
-              <p className="mt-1.5 text-[11px] leading-relaxed">
+              <p className="mt-1.5 max-w-prose text-sm leading-relaxed">
                 Betach is a product prototype. Listings, companies, agents and lawyers shown here are
                 illustrative and modelled on the Addis Ababa market. Prices, availability and legal
                 content should be independently verified. Legal information is general guidance, not
@@ -236,7 +237,6 @@ export default function About() {
       <section className="bg-ink-950 py-12 text-white">
         <div className="container-x flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="eyebrow text-brand-300">Ready to look?</p>
             <h2 className="display-3 mt-2 text-white">Start with the homes, stay for the details.</h2>
           </div>
           <div className="flex flex-wrap gap-2">

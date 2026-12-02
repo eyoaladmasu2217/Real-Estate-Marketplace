@@ -48,7 +48,7 @@ export default function SearchBar({ defaultStatus = 'For Sale', className }) {
 
   return (
     <div className={cn('w-full', className)}>
-      <div className="mb-3 inline-flex rounded-full bg-white/10 p-1 ring-1 ring-white/15 backdrop-blur">
+      <div className="mb-3 inline-flex rounded-full bg-ink-100 p-1">
         {['For Sale', 'For Rent'].map((option) => (
           <button
             key={option}
@@ -57,8 +57,8 @@ export default function SearchBar({ defaultStatus = 'For Sale', className }) {
             className={cn(
               'rounded-full px-4 py-1.5 text-xs font-semibold transition',
               status === option
-                ? 'bg-white text-ink-950 shadow-sm'
-                : 'text-white/80 hover:text-white',
+                ? 'bg-white text-ink-950 shadow-sm ring-1 ring-ink-200'
+                : 'text-ink-600 hover:text-ink-900',
             )}
           >
             {option === 'For Sale' ? 'Buy a home' : 'Rent a home'}
@@ -68,9 +68,9 @@ export default function SearchBar({ defaultStatus = 'For Sale', className }) {
 
       <form
         onSubmit={submit}
-        className="grid gap-2 rounded-2xl bg-white p-2 shadow-2xl shadow-ink-950/20 sm:grid-cols-2 lg:grid-cols-[1.15fr_1fr_1fr_auto]"
+        className="grid gap-2 rounded-2xl border border-ink-200 bg-white p-2 shadow-[0_16px_44px_-28px_rgba(11,15,23,0.45)] sm:grid-cols-2 lg:grid-cols-[1.15fr_1fr_1fr_auto]"
       >
-        <div className="flex items-center gap-3 rounded-xl px-3 py-2 transition focus-within:bg-ink-50/60">
+        <div className="flex items-center gap-3 px-3 py-2 transition focus-within:bg-ink-50/60">
           <MapPin className="h-[18px] w-[18px] shrink-0 text-brand-600" />
           <div className="min-w-0 flex-1">
             <label htmlFor="search-location" className="label">
@@ -91,7 +91,7 @@ export default function SearchBar({ defaultStatus = 'For Sale', className }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 rounded-xl border-t border-ink-100 px-3 py-2 transition focus-within:bg-ink-50/60 sm:border-l sm:border-t-0 lg:border-l lg:border-t-0">
+        <div className="flex items-center gap-3 border-t border-ink-100 px-3 py-2 transition focus-within:bg-ink-50/60 sm:border-l sm:border-t-0 lg:border-l lg:border-t-0">
           <Building2 className="h-[18px] w-[18px] shrink-0 text-brand-600" />
           <div className="min-w-0 flex-1">
             <label htmlFor="search-type" className="label">
@@ -110,7 +110,7 @@ export default function SearchBar({ defaultStatus = 'For Sale', className }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 rounded-xl border-t border-ink-100 px-3 py-2 transition focus-within:bg-ink-50/60 sm:border-l sm:border-t-0">
+        <div className="flex items-center gap-3 border-t border-ink-100 px-3 py-2 transition focus-within:bg-ink-50/60 sm:border-l sm:border-t-0">
           <Wallet className="h-[18px] w-[18px] shrink-0 text-brand-600" />
           <div className="min-w-0 flex-1">
             <label htmlFor="search-budget" className="label">

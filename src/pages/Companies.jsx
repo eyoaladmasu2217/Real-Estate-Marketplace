@@ -11,45 +11,51 @@ function CompanyCard({ company, onContact }) {
 
   return (
     <article className="card overflow-hidden">
-      <div className="relative overflow-hidden p-5 text-white" style={{ backgroundColor: company.accent }}>
+      <div
+        className="relative overflow-hidden p-5 text-white"
+        style={{
+          backgroundColor: company.accent,
+          backgroundImage: 'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4))',
+        }}
+      >
         <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
         <div className="relative flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/15 text-lg font-bold ring-1 ring-white/20">
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-black/20 text-lg font-bold ring-1 ring-white/25">
               {company.initials}
             </span>
             <div>
               <h3 className="font-display text-lg font-semibold leading-tight">{company.name}</h3>
-              <p className="mt-0.5 text-[11px] text-white/80">{company.tagline}</p>
+              <p className="mt-0.5 text-xs text-white">{company.tagline}</p>
             </div>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold backdrop-blur">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-black/25 px-2.5 py-1 text-xs font-bold">
             <Star className="h-3 w-3 fill-gold-300 text-gold-300" /> {company.rating}
           </span>
         </div>
       </div>
 
       <div className="p-5">
-        <p className="text-[11px] leading-relaxed text-ink-500">{company.description}</p>
+        <p className="max-w-prose text-sm leading-relaxed text-ink-500">{company.description}</p>
 
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
           <div className="rounded-xl bg-sand-50 p-2.5">
             <p className="font-display text-lg font-semibold text-ink-900">{company.projects}</p>
-            <p className="text-[10px] text-ink-500">Projects</p>
+            <p className="text-xs text-ink-500">Projects</p>
           </div>
           <div className="rounded-xl bg-sand-50 p-2.5">
             <p className="font-display text-lg font-semibold text-ink-900">{listings.length}</p>
-            <p className="text-[10px] text-ink-500">On Betach</p>
+            <p className="text-xs text-ink-500">On Betach</p>
           </div>
           <div className="rounded-xl bg-sand-50 p-2.5">
             <p className="font-display text-lg font-semibold text-ink-900">{company.founded}</p>
-            <p className="text-[10px] text-ink-500">Founded</p>
+            <p className="text-xs text-ink-500">Founded</p>
           </div>
         </div>
 
         <div className="mt-3 flex flex-wrap gap-1.5">
           {company.areas.map((area) => (
-            <span key={area} className="chip text-[10px]">
+            <span key={area} className="chip text-xs">
               <MapPin className="h-3 w-3" /> {area}
             </span>
           ))}
@@ -70,7 +76,7 @@ function CompanyCard({ company, onContact }) {
                   loading="lazy"
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/80 to-transparent px-1.5 pb-1 pt-4 text-[9px] font-semibold text-white">
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/80 to-transparent px-1.5 pb-1 pt-4 text-xs font-semibold text-white">
                   {formatPrice(property)}
                 </span>
               </Link>
@@ -121,7 +127,6 @@ export default function Companies() {
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-500/15 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-gold-500/10 blur-3xl" />
         <div className="container-x relative">
-          <p className="eyebrow text-brand-300">Major developers</p>
           <h1 className="display-1 mt-3 max-w-3xl text-balance">
             The builders shaping Addis Ababa — compared side by side.
           </h1>
@@ -139,6 +144,7 @@ export default function Companies() {
 
       <section className="section bg-sand-50">
         <div className="container-x">
+          <h2 className="sr-only">Developers on Betach</h2>
           <div className="grid gap-5 md:grid-cols-2">
             {companies.map((company) => (
               <CompanyCard key={company.id} company={company} onContact={openCompany} />

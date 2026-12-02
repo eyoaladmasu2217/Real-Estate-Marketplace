@@ -17,7 +17,6 @@ export default function Saved() {
       <div className="container-x">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow">Your shortlist</p>
             <h1 className="display-2 mt-2 text-balance">Homes you saved.</h1>
             <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink-500">
               Saved homes live on this device, so you can come back and compare them later. Open a
@@ -34,24 +33,24 @@ export default function Saved() {
           <>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               <div className="card p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-400">
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
                   Saved homes
                 </p>
                 <p className="mt-1 font-display text-2xl font-bold text-ink-950">{saved.length}</p>
               </div>
               <div className="card p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-400">
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
                   For sale
                 </p>
                 <p className="mt-1 font-display text-2xl font-bold text-ink-950">
                   {forSale.length}
-                  <span className="ml-2 text-xs font-medium text-ink-400">
+                  <span className="ml-2 text-xs font-medium text-ink-500">
                     {saleValue > 0 ? formatETB(saleValue) : ''}
                   </span>
                 </p>
               </div>
               <div className="card p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-400">
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
                   For rent
                 </p>
                 <p className="mt-1 font-display text-2xl font-bold text-ink-950">{forRent.length}</p>
@@ -71,7 +70,7 @@ export default function Saved() {
                 </span>
                 <div>
                   <p className="text-sm font-semibold text-ink-900">Want a second opinion?</p>
-                  <p className="mt-0.5 text-[11px] text-ink-500">
+                  <p className="mt-0.5 text-xs text-ink-500">
                     Ask a property lawyer to review the title and contract on any saved home.
                   </p>
                 </div>
@@ -84,12 +83,14 @@ export default function Saved() {
           </>
         ) : (
           <div className="card mt-8 p-10 text-center sm:p-14">
-            <span className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-brand-50 text-brand-600">
-              <Heart className="h-8 w-8" />
-            </span>
-            <h2 className="mt-4 font-display text-xl font-semibold text-ink-950">
-              Nothing saved yet.
-            </h2>
+            <div className="flex items-center justify-center gap-3">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600">
+                <Heart className="h-5 w-5" />
+              </span>
+              <h2 className="font-display text-xl font-semibold text-ink-950">
+                Nothing saved yet.
+              </h2>
+            </div>
             <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-500">
               Tap the heart on any listing to keep it here. Compare layouts, payment plans and
               neighbourhoods before you shortlist a viewing.

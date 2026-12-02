@@ -57,7 +57,6 @@ export default function LegalHub() {
         <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-brand-500/15 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-gold-500/10 blur-3xl" />
         <div className="container-x relative">
-          <p className="eyebrow text-brand-300">The Ethiopian legal environment</p>
           <h1 className="display-1 mt-3 max-w-3xl text-balance">
             Understand the paperwork before you fall in love with the apartment.
           </h1>
@@ -119,23 +118,23 @@ export default function LegalHub() {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center gap-2">
-                          <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-400">
+                          <span className="text-xs font-semibold uppercase tracking-wider text-ink-500">
                             {guide.category}
                           </span>
-                          <span className="text-[10px] text-ink-400">· {guide.readTime}</span>
+                          <span className="text-xs text-ink-500">· {guide.readTime}</span>
                         </span>
                         <span className="mt-0.5 block font-display text-sm font-semibold text-ink-950">
                           {guide.title}
                         </span>
                         {!open ? (
-                          <span className="mt-1 block line-clamp-2 text-[11px] leading-relaxed text-ink-500">
+                          <span className="mt-1 block line-clamp-2 text-xs leading-relaxed text-ink-500">
                             {guide.summary}
                           </span>
                         ) : null}
                       </span>
                       <ChevronDown
                         className={cn(
-                          'mt-1 h-4 w-4 shrink-0 text-ink-400 transition-transform',
+                          'mt-1 h-4 w-4 shrink-0 text-ink-500 transition-transform',
                           open && 'rotate-180',
                         )}
                       />
@@ -145,7 +144,7 @@ export default function LegalHub() {
                         <p className="text-xs leading-relaxed text-ink-600">{guide.summary}</p>
                         <ul className="mt-3 space-y-2">
                           {guide.points.map((point) => (
-                            <li key={point} className="flex items-start gap-2 text-[11px] leading-relaxed text-ink-600">
+                            <li key={point} className="flex items-start gap-2 text-xs leading-relaxed text-ink-600">
                               <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" />
                               {point}
                             </li>
@@ -167,13 +166,13 @@ export default function LegalHub() {
                 <div className="bg-gradient-to-br from-brand-700 to-brand-900 p-5 text-white">
                   <Sparkles className="h-5 w-5 text-brand-200" />
                   <p className="mt-2 font-display text-lg font-semibold">Documents to request</p>
-                  <p className="mt-1 text-[11px] text-brand-100">
+                  <p className="mt-1 text-xs text-brand-100">
                     Ask for all of these before paying a deposit.
                   </p>
                 </div>
                 <ul className="space-y-1.5 p-4">
                   {documentChecklist.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-[11px] text-ink-600">
+                    <li key={item} className="flex items-start gap-2 text-xs text-ink-600">
                       <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700">
                         <Check className="h-3 w-3" />
                       </span>
@@ -188,7 +187,7 @@ export default function LegalHub() {
                 <p className="mt-2 font-display text-sm font-semibold text-gold-700">
                   Not legal advice
                 </p>
-                <p className="mt-1 text-[11px] leading-relaxed text-gold-700">
+                <p className="mt-1 text-xs leading-relaxed text-gold-700">
                   Laws, fees and procedures change. Treat this as general guidance and confirm every
                   step with a licensed Ethiopian lawyer and the relevant sub-city office.
                 </p>
@@ -217,10 +216,10 @@ export default function LegalHub() {
                   </span>
                   <div>
                     <p className="font-display text-sm font-semibold text-ink-950">{contract.name}</p>
-                    <p className="text-[10px] text-ink-400">{contract.amharic}</p>
+                    <p className="text-xs text-ink-500">{contract.amharic}</p>
                   </div>
                 </div>
-                <p className="mt-3 text-[11px] leading-relaxed text-ink-500">{contract.description}</p>
+                <p className="mt-3 text-xs leading-relaxed text-ink-500">{contract.description}</p>
               </div>
             ))}
           </div>
@@ -264,13 +263,13 @@ export default function LegalHub() {
                     <span className="min-w-0 flex-1 text-xs font-semibold text-ink-900">{faq.q}</span>
                     <ChevronDown
                       className={cn(
-                        'h-4 w-4 shrink-0 text-ink-400 transition-transform',
+                        'h-4 w-4 shrink-0 text-ink-500 transition-transform',
                         open && 'rotate-180',
                       )}
                     />
                   </button>
                   {open ? (
-                    <p className="border-t border-ink-100 px-4 py-3 text-[11px] leading-relaxed text-ink-600">
+                    <p className="max-w-prose border-t border-ink-100 px-4 py-3 text-xs leading-relaxed text-ink-600">
                       {faq.a}
                     </p>
                   ) : null}
@@ -284,7 +283,6 @@ export default function LegalHub() {
       <section className="bg-ink-950 py-12 text-white">
         <div className="container-x flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="eyebrow text-brand-300">One click, independent advice</p>
             <h2 className="display-3 mt-2 text-white">A lawyer who works for you, not the seller.</h2>
             <p className="mt-2 max-w-lg text-sm text-ink-300">
               Title verification, contract review and registration — matched to your area and budget.

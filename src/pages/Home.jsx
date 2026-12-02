@@ -4,22 +4,17 @@ import {
   ArrowUpRight,
   Box,
   CalendarClock,
-  CheckCircle2,
-  Droplets,
-  FileCheck2,
+  Check,
   Landmark,
+  Layers,
   MapPin,
+  Moon,
   Route,
-  ShieldCheck,
-  Sparkles,
-  Store,
-  Users,
+  Sofa,
   Wallet,
-  Zap,
 } from 'lucide-react'
 import SearchBar from '../components/SearchBar'
 import PropertyCard from '../components/PropertyCard'
-import SectionHeading from '../components/SectionHeading'
 import PaymentCalculator from '../components/PaymentCalculator'
 import { useContact } from '../components/ContactModal'
 import { companies } from '../data/companies'
@@ -27,59 +22,28 @@ import { neighborhoods } from '../data/neighborhoods'
 import { agents } from '../data/agents'
 import { lawyers } from '../data/lawyers'
 import { properties, getFeaturedProperties } from '../data/properties'
-import { formatETB } from '../lib/format'
+import { formatETB, formatPrice } from '../lib/format'
 
-const insightRows = [
+const tourFeatures = [
   {
     icon: Box,
-    title: 'The exact unit, floor and view',
-    detail: 'Room-by-room 3D, orientation and building position.',
+    title: 'Every room, to scale',
+    detail: 'Open the living room, bedrooms, kitchen and balcony and read the real dimensions.',
   },
   {
-    icon: Droplets,
-    title: 'Water and power, in plain numbers',
-    detail: 'Supply days, tank size, generator capacity and load-shedding.',
+    icon: Layers,
+    title: 'The exact floor, in the building',
+    detail: 'Switch to building view to see how your unit sits in the tower.',
   },
   {
-    icon: Route,
-    title: 'The street, not just the address',
-    detail: 'Main-road distance, traffic, transport, shops and hospitals.',
+    icon: Sofa,
+    title: 'Furnished or empty',
+    detail: 'Turn the furniture off to judge the space, not the styling.',
   },
   {
-    icon: ShieldCheck,
-    title: 'Legal and payment clarity',
-    detail: 'Title checks, contract types, lawyers and financing options.',
-  },
-]
-
-const difference = [
-  {
-    icon: Box,
-    title: '3D before the site visit',
-    body: 'Walk the exact layout, check which floor you are on and see what the balcony actually looks at.',
-    stat: 'Floor 12 of 24 mapped',
-    tone: 'bg-brand-50 text-brand-800 border-brand-100',
-  },
-  {
-    icon: Zap,
-    title: 'Building systems, scored',
-    body: 'Water reliability, reserve tanks, generator capacity and internet options — disclosed on every listing.',
-    stat: '5 days/wk water · 30 kVA backup',
-    tone: 'bg-gold-100 text-gold-700 border-gold-200',
-  },
-  {
-    icon: Store,
-    title: 'Daily-life intelligence',
-    body: 'Distance to the main road, cafés, shops, hospitals, schools and realistic commute times.',
-    stat: 'Walk score 88 · 250 m to main road',
-    tone: 'bg-ink-50 text-ink-800 border-ink-100',
-  },
-  {
-    icon: FileCheck2,
-    title: 'Verified legal environment',
-    body: 'Title status, required documents and contract types — with a licensed lawyer one click away.',
-    stat: 'Title verified · 4 document checks',
-    tone: 'bg-brand-50 text-brand-800 border-brand-100',
+    icon: Moon,
+    title: 'Day and night',
+    detail: 'Check the light and orientation before you arrange a viewing.',
   },
 ]
 
@@ -87,7 +51,7 @@ const paymentModes = [
   {
     icon: Wallet,
     title: 'Cash or bank transfer',
-    body: 'Completed units with verified titles, paid in full at transfer.',
+    body: 'Completed units with verified titles, settled at transfer.',
   },
   {
     icon: CalendarClock,
@@ -97,148 +61,160 @@ const paymentModes = [
   {
     icon: Landmark,
     title: 'Bank mortgage',
-    body: 'Partnered with CBE, Awash, Dashen, Abyssinia and Zemen.',
+    body: 'Pre-approval supported with CBE, Awash, Dashen, Abyssinia and Zemen.',
   },
 ]
 
 export default function Home() {
   const featured = getFeaturedProperties()
+  const heroHome = featured[0]
+  const tourHome = featured[1] || featured[0]
   const { openContact } = useContact()
   const leadAgent = agents[0]
   const leadLawyer = lawyers[0]
-
-  const stats = [
-    { value: `${properties.length}`, label: 'verified homes' },
-    { value: `${companies.length}`, label: 'major developers' },
-    { value: `${neighborhoods.length}`, label: 'Addis neighbourhoods' },
-    { value: `${agents.length + lawyers.length}`, label: 'agents & lawyers' },
-  ]
+  const popularAreas = ['Bole', 'Old Airport', 'CMC', 'Ayat', 'Summit']
 
   return (
     <>
-      <section className="relative overflow-hidden bg-ink-950 text-white">
-        <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=2200&q=80"
-            alt="Addis Ababa apartment towers at dusk"
-            className="h-full w-full object-cover opacity-45"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-ink-950/40" />
-          <div className="absolute inset-0 bg-hero-grain opacity-40" />
-        </div>
+      <section className="bg-white">
+        <div className="container-x pb-12 pt-10 lg:pb-16 lg:pt-14">
+          <div className="max-w-3xl">
+            <h1 className="display-1 text-balance">
+              Find a home you can actually see yourself in.
+            </h1>
+            <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-ink-600">
+              Walk the exact apartment in 3D, check the street, utilities and payment plan, then
+              talk to an agent or a lawyer — before you ever visit.
+            </p>
 
-        <div className="container-x relative pb-12 pt-10 sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-20">
-          <div className="grid gap-10 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-200 backdrop-blur">
-                <Sparkles className="h-3.5 w-3.5" />
-                Addis Ababa · 3D-first marketplace
+            <SearchBar className="mt-7" />
+
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-ink-500">
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-brand-600" />
+                {properties.length} verified listings
               </span>
-              <h1 className="display-1 mt-5 max-w-3xl text-balance">
-                See the exact home.
-                <br className="hidden sm:block" /> Know the street.{' '}
-                <span className="text-brand-300">Buy with confidence.</span>
-              </h1>
-              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-ink-200">
-                Walk through apartments in 3D, check water and power reliability, compare payment
-                plans and talk to verified lawyers and agents — all before you step on site.
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-ink-300">
-                <span className="text-ink-400">Popular:</span>
-                {['Bole', 'Old Airport', 'CMC', 'Ayat', 'Summit'].map((area) => (
-                  <Link
-                    key={area}
-                    to={`/browse?location=${encodeURIComponent(area)}`}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-medium text-white/85 transition hover:border-brand-400/40 hover:bg-white/10 hover:text-white"
-                  >
-                    {area}
-                  </Link>
-                ))}
-              </div>
+              <span aria-hidden className="text-ink-300">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-brand-600" />
+                {companies.length} major developers
+              </span>
+              <span aria-hidden className="text-ink-300">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-brand-600" />
+                {agents.length + lawyers.length} agents &amp; lawyers
+              </span>
+              <span aria-hidden className="text-ink-300">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-brand-600" />
+                No buyer fees
+              </span>
             </div>
 
-            <div className="relative rounded-3xl border border-white/15 bg-white/10 p-5 shadow-2xl backdrop-blur-xl">
-              <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-brand-500/20 blur-3xl" />
-              <div className="relative">
-                <div className="flex items-center justify-between">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-200">
-                    Every listing answers
-                  </p>
-                  <Sparkles className="h-4 w-4 text-gold-300" />
-                </div>
-                <ul className="mt-4 space-y-3.5">
-                  {insightRows.map((row) => {
-                    const Icon = row.icon
-                    return (
-                      <li key={row.title} className="flex items-start gap-3">
-                        <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/10 text-brand-300 ring-1 ring-white/10">
-                          <Icon className="h-4 w-4" />
-                        </span>
-                        <div>
-                          <p className="text-[13px] font-semibold text-white">{row.title}</p>
-                          <p className="mt-0.5 text-[11px] leading-relaxed text-ink-300">
-                            {row.detail}
-                          </p>
-                        </div>
-                      </li>
-                    )
-                  })}
-                </ul>
-                <div className="mt-5 flex items-center gap-3 rounded-xl border border-white/10 bg-ink-950/50 p-3">
-                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand-500/15 text-brand-300">
-                    <MapPin className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-white">Built around Addis</p>
-                    <p className="mt-0.5 truncate text-[10px] text-ink-300">
-                      Bole · CMC · Ayat · Summit · Sarbet · Lebu
-                    </p>
-                  </div>
-                  <span className="ml-auto shrink-0 rounded-full bg-white/10 px-2 py-1 text-[10px] font-semibold text-brand-200">
-                    8 areas
-                  </span>
-                </div>
-              </div>
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-medium text-ink-500">Popular:</span>
+              {popularAreas.map((area) => (
+                <Link
+                  key={area}
+                  to={`/browse?location=${encodeURIComponent(area)}`}
+                  className="rounded-full border border-ink-200 px-3 py-1.5 text-xs font-medium text-ink-700 transition hover:border-brand-300 hover:text-brand-700"
+                >
+                  {area}
+                </Link>
+              ))}
             </div>
           </div>
 
-          <SearchBar className="mt-8 max-w-4xl" />
-
-          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-5">
-            {stats.map((stat) => (
-              <div key={stat.label} className="flex items-baseline gap-2">
-                <span className="font-display text-xl font-semibold text-white">{stat.value}</span>
-                <span className="text-[11px] uppercase tracking-wider text-ink-300">
-                  {stat.label}
+          <div className="mt-9 grid gap-4 lg:grid-cols-[1.45fr_0.55fr]">
+            <Link
+              to={`/property/${heroHome.id}`}
+              className="group relative overflow-hidden rounded-2xl border border-ink-200 bg-ink-100"
+            >
+              <img
+                src={heroHome.images[0]}
+                alt={heroHome.title}
+                className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.02] sm:aspect-[16/9]"
+              />
+              <div className="absolute left-4 top-4 flex flex-wrap gap-1.5">
+                <span className="rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-ink-900 shadow-sm ring-1 ring-black/5">
+                  For sale
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-950/85 px-3 py-1.5 text-xs font-semibold text-white">
+                  <Box className="h-3 w-3" />
+                  3D tour
                 </span>
               </div>
-            ))}
-            <span className="ml-auto hidden items-center gap-2 text-[11px] text-ink-300 sm:flex">
-              <CheckCircle2 className="h-3.5 w-3.5 text-brand-400" />
-              No buyer introductions fees
-            </span>
+              <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 rounded-xl bg-white p-4 shadow-[0_20px_50px_-30px_rgba(11,15,23,0.6)]">
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-ink-500">
+                    {heroHome.location.area} · Floor {heroHome.floor} of {heroHome.totalFloors}
+                  </p>
+                  <p className="mt-0.5 truncate font-display text-lg font-semibold text-ink-950">
+                    {heroHome.title}
+                  </p>
+                  <p className="mt-0.5 text-sm font-semibold text-brand-700">
+                    {formatPrice(heroHome)}
+                  </p>
+                </div>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-600 text-white">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </div>
+            </Link>
+
+            <div className="grid gap-4">
+              <Link
+                to={`/property/${heroHome.id}#tour`}
+                className="flex flex-col justify-between rounded-2xl bg-brand-600 p-5 text-white transition hover:bg-brand-700"
+              >
+                <Box className="h-6 w-6" />
+                <div>
+                  <p className="mt-6 font-display text-xl font-semibold">Step inside in 3D</p>
+                  <p className="mt-1 text-sm leading-relaxed text-white">
+                    Furniture on or off, any room, the exact floor.
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold">
+                    Open a walkthrough
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                </div>
+              </Link>
+
+              <Link
+                to={`/property/${tourHome.id}`}
+                className="group relative overflow-hidden rounded-2xl border border-ink-200 bg-ink-100"
+              >
+                <img
+                  src={tourHome.images[0]}
+                  alt={tourHome.title}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-x-3 bottom-3 rounded-lg bg-white p-3 shadow-sm">
+                  <p className="text-xs text-ink-500">{tourHome.location.area}</p>
+                  <p className="mt-0.5 text-sm font-semibold text-ink-950">
+                    {formatPrice(tourHome)}
+                  </p>
+                </div>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-ink-100 bg-white">
-        <div className="container-x flex flex-col items-start justify-between gap-4 py-6 sm:flex-row sm:items-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-400">
-            Major developers on Betach
+      <section className="border-y border-ink-100 bg-white">
+        <div className="container-x flex flex-col items-start justify-between gap-4 py-5 sm:flex-row sm:items-center">
+          <p className="text-xs font-medium text-ink-500">
+            Listings from Addis Ababa’s major developers
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {companies.map((company) => (
               <Link
                 key={company.id}
                 to={`/browse?company=${company.id}`}
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-ink-500 transition hover:text-ink-900"
+                className="inline-flex items-center gap-2 text-sm font-medium text-ink-500 transition hover:text-ink-950"
               >
-                <span
-                  className="grid h-6 w-6 place-items-center rounded-md text-[10px] font-bold text-white"
-                  style={{ backgroundColor: company.accent }}
-                >
+                <span className="grid h-6 w-6 place-items-center rounded-md bg-ink-900 text-xs font-bold text-white">
                   {company.initials}
                 </span>
                 <span className="hidden md:inline">{company.name}</span>
@@ -252,193 +228,201 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section bg-sand-50">
+      <section className="section bg-white">
         <div className="container-x">
-          <SectionHeading
-            eyebrow="Hand-picked this week"
-            title="Homes worth walking through — in 3D."
-            subtitle="Every featured listing is checked for title status, building systems and honest neighbourhood data before it goes live."
-            action="Browse all homes"
-            actionTo="/browse"
-          />
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="display-2">Homes worth a closer look.</h2>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-600">
+                Each one opens in 3D, with the title status, building systems and payment plan
+                shown before you enquire.
+              </p>
+            </div>
+            <Link to="/browse" className="link-arrow shrink-0">
+              Browse all homes
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((property) => (
               <PropertyCard key={property.id} property={property} />
             ))}
           </div>
-
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink-100 bg-white p-4">
-            <p className="text-xs text-ink-500">
-              Looking for something more specific? Filter by water reliability, generator, floor,
-              payment plan and neighbourhood.
-            </p>
-            <Link to="/browse" className="link-arrow">
-              Open the full marketplace
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
         </div>
       </section>
 
-      <section className="section bg-white">
-        <div className="container-x grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <section className="section bg-sand-50">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <div>
-            <p className="eyebrow">The Betach difference</p>
-            <h2 className="display-2 mt-2 text-balance">
-              A listing photo tells you almost nothing. We fix that.
-            </h2>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-ink-500">
-              Ethiopian buyers told us the same things again and again: the legal process is
-              confusing, the exact apartment is never what the render showed, and nobody tells you
-              how often the water or power goes out.
-            </p>
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-500">
-              Betach turns those unknowns into structured, comparable information — so you can ask
-              better questions, negotiate with confidence and involve a lawyer at the right moment.
+            <h2 className="display-2 text-balance">Walk the unit before you book a visit.</h2>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-600">
+              Photos show a showhome. Betach opens the exact unit: the real floor, the real layout
+              and the space you get when the furniture is gone.
             </p>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {[
-                ['3D floor plan', 'Room dimensions & furniture'],
-                ['Utility truth', 'Water, power, generator'],
-                ['Street reality', 'Traffic, transport, shops'],
-                ['Legal & payment', 'Title, contracts, financing'],
-              ].map(([title, detail]) => (
-                <div
-                  key={title}
-                  className="rounded-xl border border-ink-100 bg-sand-50 p-3.5"
-                >
-                  <p className="text-xs font-semibold text-ink-900">{title}</p>
-                  <p className="mt-0.5 text-[11px] text-ink-500">{detail}</p>
-                </div>
-              ))}
-            </div>
+            <ul className="mt-7 space-y-5">
+              {tourFeatures.map((feature) => {
+                const Icon = feature.icon
+                return (
+                  <li key={feature.title} className="flex gap-3">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white text-brand-700 ring-1 ring-ink-200">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <p className="text-sm font-semibold text-ink-900">{feature.title}</p>
+                      <p className="mt-0.5 max-w-md text-xs leading-relaxed text-ink-600">
+                        {feature.detail}
+                      </p>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
 
-            <Link to="/property/sunshine-bole-tower" className="btn btn-primary mt-6">
-              Try a 3D walkthrough
+            <Link
+              to={`/property/${heroHome.id}#tour`}
+              className="btn btn-primary mt-7"
+            >
+              Open a 3D walkthrough
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {difference.map((item) => {
-              const Icon = item.icon
-              return (
-                <div
-                  key={item.title}
-                  className={`rounded-2xl border p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lg ${item.tone}`}
-                >
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/70 shadow-sm ring-1 ring-black/5">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-4 font-display text-base font-semibold text-ink-950">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-ink-600">{item.body}</p>
-                  <p className="mt-3 inline-flex rounded-full bg-white/70 px-2.5 py-1 text-[10px] font-semibold text-ink-700 ring-1 ring-black/5">
-                    {item.stat}
-                  </p>
+          <div className="rounded-2xl border border-ink-200 bg-white p-2 shadow-[0_24px_60px_-40px_rgba(11,15,23,0.5)]">
+            <div className="relative overflow-hidden rounded-xl bg-ink-950">
+              <img
+                src={tourHome.images[0]}
+                alt={`${tourHome.title} interior`}
+                loading="lazy"
+                className="aspect-[16/11] w-full object-cover"
+              />
+              <span className="absolute left-3 top-3 rounded-full bg-ink-950/85 px-3 py-1.5 text-xs font-semibold text-white">
+                Floor {tourHome.floor} of {tourHome.totalFloors}
+              </span>
+              <Link
+                to={`/property/${tourHome.id}#tour`}
+                className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-xl bg-white p-3 shadow-sm"
+              >
+                <div>
+                  <p className="text-xs text-ink-500">Now viewing</p>
+                  <p className="text-sm font-semibold text-ink-950">Living room</p>
                 </div>
-              )
-            })}
+                <div className="flex items-center gap-1.5">
+                  <span className="rounded-full bg-brand-600 px-2.5 py-1 text-xs font-semibold text-white">
+                    Furnished
+                  </span>
+                  <span className="rounded-full border border-ink-200 px-2.5 py-1 text-xs font-medium text-ink-600">
+                    Empty
+                  </span>
+                </div>
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2 px-2 pb-1 pt-3 text-xs text-ink-500">
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-brand-600" />
+                Select any room
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-brand-600" />
+                Toggle furniture
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-brand-600" />
+                See the building
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-brand-600" />
+                Day and night
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="neighbourhoods" className="section bg-sand-50">
+      <section id="neighbourhoods" className="section bg-white">
         <div className="container-x">
-          <SectionHeading
-            eyebrow="Know the street"
-            title="Explore Addis, one neighbourhood at a time."
-            subtitle="Average prices, walkability, transport and the everyday places that decide whether a home actually works for you."
-            action="See all listings"
-            actionTo="/browse"
-          />
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="display-2">Know the street, not just the home.</h2>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-600">
+                Main-road distance, traffic, transport terminals and the everyday places that
+                decide whether a home actually works for you.
+              </p>
+            </div>
+            <Link to="/browse" className="link-arrow shrink-0">
+              See all listings
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {neighborhoods.map((area) => (
+          <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {neighborhoods.slice(0, 4).map((area) => (
               <Link
                 key={area.id}
                 to={`/browse?location=${encodeURIComponent(area.name)}`}
-                className="group relative overflow-hidden rounded-2xl bg-ink-950"
+                className="group block"
               >
-                <div className="aspect-[4/4.6] w-full overflow-hidden">
+                <div className="overflow-hidden rounded-xl border border-ink-200 bg-ink-100">
                   <img
                     src={area.image}
                     alt={`${area.name}, Addis Ababa`}
                     loading="lazy"
-                    className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-[1.06] group-hover:opacity-100"
+                    className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/30 to-transparent" />
-                <div className="absolute left-3 top-3 flex gap-1.5">
-                  <span className="rounded-full bg-white/90 px-2 py-1 text-[10px] font-semibold text-ink-800 backdrop-blur">
-                    Walk {area.walkScore}
-                  </span>
-                  <span className="rounded-full bg-ink-950/60 px-2 py-1 text-[10px] font-semibold text-white backdrop-blur">
-                    {area.traffic} traffic
-                  </span>
-                </div>
-                <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                  <div className="flex items-end justify-between gap-2">
-                    <div>
-                      <h3 className="font-display text-xl font-semibold">{area.name}</h3>
-                      <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-white/75">
-                        {area.tagline}
-                      </p>
-                    </div>
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/15 backdrop-blur transition group-hover:bg-brand-500">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
+                <div className="mt-3 flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="text-[15px] font-semibold text-ink-950">{area.name}</h3>
+                    <p className="mt-0.5 line-clamp-1 text-xs text-ink-500">{area.tagline}</p>
                   </div>
-                  <div className="mt-3 flex items-center justify-between border-t border-white/15 pt-2.5 text-[10px] text-white/70">
-                    <span>Avg. {formatETB(area.avgPricePerSqm)}/m²</span>
-                    <span>{area.bestFor[0]}</span>
-                  </div>
+                  <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-ink-500 transition group-hover:text-brand-600" />
                 </div>
+                <p className="mt-2 text-xs text-ink-500">
+                  Walk {area.walkScore} · {area.traffic} traffic · Avg {formatETB(area.avgPricePerSqm)}/m²
+                </p>
               </Link>
             ))}
+          </div>
+
+          <div className="mt-7">
+            <Link to="/browse" className="link-arrow">
+              Explore all {neighborhoods.length} Addis neighbourhoods
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-ink-950 py-16 text-white sm:py-20">
-        <div className="absolute inset-0 bg-hero-grain opacity-30" />
-        <div className="absolute -right-32 top-0 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" />
-        <div className="absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-gold-500/5 blur-3xl" />
-        <div className="container-x relative grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+      <section className="section bg-sand-50">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <div>
-            <p className="eyebrow text-brand-300">Payment, made clear</p>
-            <h2 className="display-2 mt-2 max-w-xl text-balance">
-              Know the real number before you commit.
-            </h2>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-ink-300">
+            <h2 className="display-2 text-balance">Know the real number before you commit.</h2>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-600">
               Asking price is only part of the story. Compare cash, developer installments and bank
               mortgages side by side — including the deposit, monthly payment and total interest.
             </p>
 
-            <div className="mt-7 space-y-3">
+            <div className="mt-7 space-y-4">
               {paymentModes.map((mode) => {
                 const Icon = mode.icon
                 return (
-                  <div
-                    key={mode.title}
-                    className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4"
-                  >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand-500/15 text-brand-300">
+                  <div key={mode.title} className="flex gap-3">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white text-brand-700 ring-1 ring-ink-200">
                       <Icon className="h-4 w-4" />
                     </span>
                     <div>
-                      <p className="text-sm font-semibold text-white">{mode.title}</p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-ink-300">{mode.body}</p>
+                      <p className="text-sm font-semibold text-ink-900">{mode.title}</p>
+                      <p className="mt-0.5 max-w-md text-xs leading-relaxed text-ink-600">
+                        {mode.body}
+                      </p>
                     </div>
                   </div>
                 )
               })}
             </div>
 
-            <Link to="/legal" className="link-arrow mt-6 text-brand-300">
+            <Link to="/legal" className="link-arrow mt-7">
               Read the Ethiopian buying guide
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -449,44 +433,51 @@ export default function Home() {
             initialDownPct={30}
             initialMonths={36}
             initialRate={9}
-            title="Example · ETB 25M home"
+            title="Payment planner · ETB 25M home"
           />
         </div>
       </section>
 
       <section className="section bg-white">
         <div className="container-x">
-          <SectionHeading
-            eyebrow="People, not portals"
-            title="You don’t have to figure out the paperwork alone."
-            subtitle="Agents who know the building. Lawyers who check the title. Both verified, both one click away."
-            action="Browse all professionals"
-            actionTo="/agents"
-          />
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="display-2">You don’t have to figure out the paperwork alone.</h2>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-600">
+                Agents who know the building. Lawyers who check the title. Both verified, both one
+                click away.
+              </p>
+            </div>
+            <Link to="/agents" className="link-arrow shrink-0">
+              Browse all professionals
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
 
-          <div className="mt-8 grid gap-5 lg:grid-cols-2">
+          <div className="mt-7 grid gap-6 lg:grid-cols-2">
             <div className="card overflow-hidden">
               <div className="grid sm:grid-cols-[150px_1fr]">
                 <img
                   src={leadAgent.photo}
                   alt={leadAgent.name}
-                  className="h-40 w-full object-cover sm:h-full"
                   loading="lazy"
+                  className="h-40 w-full object-cover sm:h-full"
                 />
                 <div className="p-5">
                   <div className="flex items-center gap-2">
                     <span className="chip-brand">Verified agent</span>
-                    <span className="text-[11px] font-semibold text-gold-600">
-                      ★ {leadAgent.rating}
+                    <span className="text-xs font-semibold text-gold-700">
+                      {leadAgent.rating} rating
                     </span>
                   </div>
                   <h3 className="mt-2 font-display text-lg font-semibold text-ink-950">
                     {leadAgent.name}
                   </h3>
                   <p className="text-xs text-ink-500">
-                    {leadAgent.title} · {companies.find((c) => c.id === leadAgent.companyId)?.name}
+                    {leadAgent.title} ·{' '}
+                    {companies.find((company) => company.id === leadAgent.companyId)?.name}
                   </p>
-                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-500">
+                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-600">
                     {leadAgent.bio}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
@@ -526,14 +517,14 @@ export default function Home() {
                 <img
                   src={leadLawyer.photo}
                   alt={leadLawyer.name}
-                  className="h-40 w-full object-cover sm:h-full"
                   loading="lazy"
+                  className="h-40 w-full object-cover sm:h-full"
                 />
                 <div className="p-5">
                   <div className="flex items-center gap-2">
                     <span className="chip-gold">Verified lawyer</span>
-                    <span className="text-[11px] font-semibold text-gold-600">
-                      ★ {leadLawyer.rating}
+                    <span className="text-xs font-semibold text-gold-700">
+                      {leadLawyer.rating} rating
                     </span>
                   </div>
                   <h3 className="mt-2 font-display text-lg font-semibold text-ink-950">
@@ -542,7 +533,7 @@ export default function Home() {
                   <p className="text-xs text-ink-500">
                     {leadLawyer.title} · {leadLawyer.firm}
                   </p>
-                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-500">
+                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-600">
                     {leadLawyer.bio}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
@@ -578,43 +569,32 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            {[
-              { icon: Store, title: 'Shops & cafés', detail: 'Know what is walkable before you buy.' },
-              { icon: Droplets, title: 'Water schedule', detail: 'Supply days and tank capacity disclosed.' },
-              { icon: Route, title: 'Real commute', detail: 'Main-road distance and traffic notes.' },
-            ].map((item) => {
-              const Icon = item.icon
-              return (
-                <div key={item.title} className="flex items-start gap-3 rounded-xl border border-ink-100 bg-sand-50 p-4">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white text-brand-700 ring-1 ring-ink-100">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-semibold text-ink-900">{item.title}</p>
-                    <p className="mt-0.5 text-[11px] text-ink-500">{item.detail}</p>
-                  </div>
-                </div>
-              )
-            })}
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-ink-500">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-brand-600" />
+              Buildings we know by name
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Route className="h-3.5 w-3.5 text-brand-600" />
+              Main-road and transport detail
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Check className="h-3.5 w-3.5 text-brand-600" />
+              Title checks before transfer
+            </span>
           </div>
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-800 via-brand-700 to-brand-900 py-16 text-white sm:py-20">
-        <div className="absolute inset-0 bg-hero-grain opacity-30" />
-        <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-        <div className="container-x relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+      <section className="bg-brand-600 text-white">
+        <div className="container-x flex flex-col items-start justify-between gap-6 py-12 sm:py-14 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-200">
-              Ready when you are
-            </p>
-            <h2 className="display-2 mt-2 text-balance">
-              Find a home that fits your life — not just your budget.
+            <h2 className="display-2 text-balance text-white">
+              Start with the home. We’ll help with the rest.
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-brand-100">
-              Start with a 3D tour, compare the building systems and neighbourhood, then bring in an
-              agent and a lawyer when you are ready. No pressure, no hidden fees.
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-white">
+              Begin with a 3D tour, compare the building and the street, then bring in an agent and
+              a lawyer when you are ready. No pressure, no buyer fees.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -638,9 +618,8 @@ export default function Home() {
                   initials: 'BT',
                 })
               }
-              className="btn btn-lg border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/15"
+              className="btn btn-lg border border-white/40 bg-transparent text-white hover:bg-white/10"
             >
-              <Users className="h-4 w-4" />
               Talk to an expert
             </button>
           </div>

@@ -144,7 +144,7 @@ export default function Footer() {
               </li>
             </ul>
             <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-300">
+              <p className="text-xs font-semibold uppercase tracking-wider text-brand-300">
                 Neighbourhoods
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-300">
@@ -154,8 +154,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-[11px] leading-relaxed text-ink-400">
-          <p>
+        <div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-xs leading-relaxed text-ink-400">
+          <p className="max-w-prose">
             <span className="font-semibold text-ink-200">Demo notice:</span> Betach is a product
             prototype. Listings, companies, agents and lawyers shown here are illustrative and
             modelled on the Addis Ababa market. Prices, availability and legal content should be

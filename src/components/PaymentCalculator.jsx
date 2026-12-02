@@ -30,24 +30,26 @@ export default function PaymentCalculator({
 
   return (
     <div className="card overflow-hidden">
-      <div className="border-b border-ink-100 bg-gradient-to-br from-ink-950 to-ink-800 p-5 text-white">
+      <div className="border-b border-brand-700/40 bg-brand-600 p-5 text-white">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 ring-1 ring-white/10">
-              <Calculator className="h-4 w-4 text-brand-300" />
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/15 ring-1 ring-white/20">
+              <Calculator className="h-4 w-4 text-white" />
             </span>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-200">{title}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white">{title}</p>
           </div>
-          <span className="chip-dark">ETB</span>
+          <span className="rounded-full border border-white/30 px-2.5 py-1 text-xs font-semibold text-white">
+            ETB
+          </span>
         </div>
 
         <div className="mt-4 flex items-end gap-1.5">
           <p className="font-display text-4xl font-bold tracking-tight">
             {formatETB(Math.round(monthly))}
           </p>
-          <span className="pb-1 text-sm text-ink-300">/ month</span>
+          <span className="pb-1 text-sm text-white">/ month</span>
         </div>
-        <p className="mt-1 text-[11px] text-ink-300">
+        <p className="mt-1 text-xs text-white">
           On {formatETB(Math.round(financed))} financed over {months} months
         </p>
       </div>
@@ -136,7 +138,7 @@ export default function PaymentCalculator({
           </div>
         </dl>
 
-        <p className="flex items-start gap-2 text-[11px] leading-relaxed text-ink-400">
+        <p className="flex items-start gap-2 text-xs leading-relaxed text-ink-500">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           {note ||
             'Illustrative only. Final installment terms, bank approval and fees are confirmed with the developer and lender. Betach does not lend money.'}

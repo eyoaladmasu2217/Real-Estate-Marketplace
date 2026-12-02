@@ -32,35 +32,35 @@ function AgentCard({ agent, onContact }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-ink-950/0 to-transparent" />
         {agent.verified ? (
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-brand-800 shadow-sm">
+          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-brand-800 shadow-sm">
             <BadgeCheck className="h-3 w-3" /> Verified
           </span>
         ) : null}
-        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-ink-950/80 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur">
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-ink-950/80 px-2.5 py-1 text-xs font-bold text-white backdrop-blur">
           <Star className="h-3 w-3 fill-gold-400 text-gold-400" /> {agent.rating}
         </span>
         <div className="absolute bottom-3 left-3 right-3 text-white">
           <p className="font-display text-lg font-semibold leading-tight">{agent.name}</p>
-          <p className="text-[11px] text-ink-200">{agent.title}</p>
+          <p className="text-xs text-ink-200">{agent.title}</p>
         </div>
       </div>
 
       <div className="p-4">
         <p className="flex items-center gap-1.5 text-xs font-medium text-ink-600">
-          <Building2 className="h-3.5 w-3.5 text-ink-400" />
+          <Building2 className="h-3.5 w-3.5 text-ink-500" />
           {company?.name || 'Independent advisor'}
         </p>
-        <p className="mt-2 line-clamp-2 text-[11px] leading-relaxed text-ink-500">{agent.bio}</p>
+        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-500">{agent.bio}</p>
 
         <div className="mt-3 flex flex-wrap gap-1.5">
           {agent.specialties.slice(0, 3).map((item) => (
-            <span key={item} className="chip text-[10px]">
+            <span key={item} className="chip text-xs">
               {item}
             </span>
           ))}
         </div>
 
-        <div className="mt-3 flex items-center gap-3 text-[10px] text-ink-500">
+        <div className="mt-3 flex items-center gap-3 text-xs text-ink-500">
           <span className="inline-flex items-center gap-1">
             <MapPin className="h-3 w-3" /> {agent.areas[0]}
           </span>
@@ -133,7 +133,6 @@ export default function Agents() {
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-500/15 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-gold-500/10 blur-3xl" />
         <div className="container-x relative">
-          <p className="eyebrow text-brand-300">Local expertise</p>
           <h1 className="display-1 mt-3 max-w-3xl text-balance">
             Talk to an agent who knows the building, not just the listing.
           </h1>
@@ -153,7 +152,7 @@ export default function Agents() {
         <div className="container-x">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative w-full sm:max-w-xs">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
               <input
                 className="input pl-10"
                 placeholder="Search by name or specialty"

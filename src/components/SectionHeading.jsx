@@ -21,17 +21,14 @@ export default function SectionHeading({
       )}
     >
       <div className={cn('max-w-2xl', align === 'center' && 'mx-auto')}>
-        {eyebrow ? (
-          <p className={cn('eyebrow', light && 'text-brand-300')}>{eyebrow}</p>
-        ) : null}
-        <h2 className={cn('display-2 mt-2 text-balance', light ? 'text-white' : 'text-ink-950')}>
+        <h2 className={cn('display-2 text-balance', light ? 'text-white' : 'text-ink-950')}>
           {title}
         </h2>
         {subtitle ? (
           <p
             className={cn(
               'mt-3 max-w-xl text-sm leading-relaxed sm:text-[15px]',
-              light ? 'text-ink-300' : 'text-ink-500',
+              light ? 'text-ink-300' : 'text-ink-600',
               align === 'center' && 'mx-auto',
             )}
           >

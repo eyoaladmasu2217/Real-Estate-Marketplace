@@ -10,10 +10,12 @@ import {
   Building2,
   Bus,
   CalendarClock,
+  Car,
   Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Clock,
   Coffee,
   Droplets,
   FileCheck2,
@@ -25,6 +27,7 @@ import {
   MapPin,
   Maximize,
   Phone,
+  Route,
   Ruler,
   Scale,
   ShieldCheck,
@@ -46,6 +49,7 @@ import { getCompany } from '../data/companies'
 import { getAgent } from '../data/agents'
 import { getLawyer } from '../data/lawyers'
 import { getProperty, properties } from '../data/properties'
+import { getAreaSurroundings, getPeakDelay } from '../data/surroundings'
 import {
   cn,
   formatETB,
@@ -70,6 +74,7 @@ const categoryIcons = {
 const anchorLinks = [
   ['Overview', 'overview'],
   ['3D tour', 'tour'],
+  ['Surroundings', 'surroundings'],
   ['Payment', 'payment'],
   ['Utilities', 'utilities'],
   ['Neighbourhood', 'neighborhood'],
@@ -93,7 +98,7 @@ function MetricBar({ label, value, hint, suffix = '%' }) {
           style={{ width: `${Math.min(Math.max(value, 0), 100)}%` }}
         />
       </div>
-      {hint ? <p className="mt-1 text-[10px] text-ink-400">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-xs text-ink-500">{hint}</p> : null}
     </div>
   )
 }
@@ -151,6 +156,27 @@ export default function PropertyDetail() {
       : property.neighborhood.walkScore >= 65
         ? 'A car or ride-hailing helps, but the basics are close.'
         : 'A car is recommended for daily life and commuting.'
+
+  const areaSurroundings = getAreaSurroundings(property.location.neighborhoodId)
+  const roadWalk = Math.max(1, Math.round(property.neighborhood.mainRoadKm * 12))
+  const peakDelay = getPeakDelay(property.neighborhood.traffic)
+  const primaryTransport = property.neighborhood.amenities
+    .filter((amenity) => amenity.category === 'Transport')
+    .map((amenity) => ({
+      name: amenity.name,
+      type: 'Nearest stop',
+      km: amenity.km,
+      walk: amenity.walk,
+    }))
+  const extraTerminals = areaSurroundings.terminals.filter(
+    (terminal) => !primaryTransport.some((stop) => stop.name === terminal.name),
+  )
+  const terminals = [...primaryTransport, ...extraTerminals].slice(0, 3)
+  const parkingAmenities = property.amenities.filter((amenity) => /parking/i.test(amenity))
+  const visitorParking = parkingAmenities.some((amenity) => /visitor/i.test(amenity))
+  const parkingType =
+    parkingAmenities.find((amenity) => /covered|underground|secure/i.test(amenity)) ||
+    `${property.parking} on-site bay${property.parking === 1 ? '' : 's'}`
 
   const moveInCost =
     (payment.advanceMonths || 3) * property.price + property.price + (payment.serviceCharge || 0)
@@ -210,7 +236,7 @@ export default function PropertyDetail() {
               <div className="flex flex-wrap items-center gap-2">
                 <span
                   className={cn(
-                    'rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide',
+                    'rounded-full px-2.5 py-1 text-xs font-bold uppercase tracking-wide',
                     isRent ? 'bg-ink-900 text-white' : 'bg-brand-700 text-white',
                   )}
                 >
@@ -228,7 +254,7 @@ export default function PropertyDetail() {
               </div>
               <h1 className="display-2 mt-3 text-balance">{property.title}</h1>
               <p className="mt-2 flex items-center gap-1.5 text-sm text-ink-500">
-                <MapPin className="h-4 w-4 text-ink-400" />
+                <MapPin className="h-4 w-4 text-ink-500" />
                 {property.location.address} · {property.location.area}
               </p>
             </div>
@@ -239,9 +265,18 @@ export default function PropertyDetail() {
               <p className="mt-1 text-xs font-medium text-brand-700">
                 {paymentHeadline(property)}
               </p>
-              <p className="mt-1 text-[11px] text-ink-400">
+              <p className="mt-1 text-xs text-ink-500">
                 {formatETB(pricePerSqm)} / m²
               </p>
+              <button
+                type="button"
+                data-primary-action
+                onClick={() => contactAgent()}
+                className="btn btn-primary mt-3 w-full sm:w-auto"
+              >
+                <Mail className="h-4 w-4" />
+                Contact agent
+              </button>
             </div>
           </div>
 
@@ -297,7 +332,7 @@ export default function PropertyDetail() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-ink-950/40 via-transparent to-transparent" />
                       <div className="absolute left-3 top-3 flex gap-2">
-                        <span className="rounded-full bg-ink-950/75 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white backdrop-blur">
+                        <span className="rounded-full bg-ink-950/75 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white backdrop-blur">
                           {photoIndex + 1} / {property.images.length}
                         </span>
                       </div>
@@ -324,7 +359,7 @@ export default function PropertyDetail() {
                         <Box className="h-4 w-4" />
                         Open 3D walkthrough
                       </a>
-                      <span className="absolute bottom-3 right-3 rounded-full bg-ink-950/70 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur">
+                      <span className="absolute bottom-3 right-3 rounded-full bg-ink-950/70 px-2.5 py-1 text-xs font-medium text-white backdrop-blur">
                         Floor {property.floor || 'G'} · {property.totalFloors} floors
                       </span>
                     </div>
@@ -362,13 +397,13 @@ export default function PropertyDetail() {
               <div className="card p-5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-400">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
                       {isRent ? 'Monthly rent' : 'Asking price'}
                     </p>
                     <p className="font-display text-2xl font-bold text-ink-950">
                       {formatPrice(property)}
                     </p>
-                    <p className="mt-0.5 text-[11px] font-medium text-brand-700">
+                    <p className="mt-0.5 text-xs font-medium text-brand-700">
                       {paymentHeadline(property)}
                     </p>
                   </div>
@@ -378,36 +413,36 @@ export default function PropertyDetail() {
                 </div>
 
                 {!isRent ? (
-                  <p className="mt-3 rounded-lg bg-ink-50 px-3 py-2 text-[11px] text-ink-600">
-                    Indicative installment from{' '}
+                  <p className="mt-3 rounded-lg bg-ink-50 px-3 py-2 text-xs text-ink-600">
+                    Illustrative installment from{' '}
                     <span className="font-semibold text-ink-900">
                       {formatETB(Math.round(estimatedMonthly))}/mo
                     </span>{' '}
-                    after {payment.downPaymentPct}% down.
+                    after an estimated {payment.downPaymentPct}% down.
                   </p>
                 ) : (
-                  <p className="mt-3 rounded-lg bg-ink-50 px-3 py-2 text-[11px] text-ink-600">
+                  <p className="mt-3 rounded-lg bg-ink-50 px-3 py-2 text-xs text-ink-600">
                     Move-in cost approx.{' '}
                     <span className="font-semibold text-ink-900">{formatETB(moveInCost)}</span> incl.
                     advance, deposit and service charge.
                   </p>
                 )}
 
-                <div className="mt-4 grid grid-cols-3 divide-x divide-ink-100 rounded-xl border border-ink-100 py-3 text-center">
+                <div className="mt-4 grid grid-cols-3 divide-x divide-ink-100 border-t border-ink-100 pt-3 text-center">
                   <div>
-                    <BedDouble className="mx-auto h-4 w-4 text-ink-400" />
+                    <BedDouble className="mx-auto h-4 w-4 text-ink-500" />
                     <p className="mt-1 text-sm font-bold text-ink-900">{property.bedrooms}</p>
-                    <p className="text-[10px] text-ink-500">Beds</p>
+                    <p className="text-xs text-ink-500">Beds</p>
                   </div>
                   <div>
-                    <Bath className="mx-auto h-4 w-4 text-ink-400" />
+                    <Bath className="mx-auto h-4 w-4 text-ink-500" />
                     <p className="mt-1 text-sm font-bold text-ink-900">{property.bathrooms}</p>
-                    <p className="text-[10px] text-ink-500">Baths</p>
+                    <p className="text-xs text-ink-500">Baths</p>
                   </div>
                   <div>
-                    <Maximize className="mx-auto h-4 w-4 text-ink-400" />
+                    <Maximize className="mx-auto h-4 w-4 text-ink-500" />
                     <p className="mt-1 text-sm font-bold text-ink-900">{property.area}</p>
-                    <p className="text-[10px] text-ink-500">m²</p>
+                    <p className="text-xs text-ink-500">m²</p>
                   </div>
                 </div>
 
@@ -437,29 +472,29 @@ export default function PropertyDetail() {
                 </div>
 
                 {agent ? (
-                  <div className="mt-4 rounded-xl border border-ink-100 bg-sand-50 p-3">
+                  <div className="mt-4 border-t border-ink-100 pt-4">
                     <div className="flex items-center gap-2.5">
                       <img src={agent.photo} alt={agent.name} className="h-10 w-10 rounded-full object-cover" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-xs font-semibold text-ink-900">{agent.name}</p>
-                        <p className="truncate text-[10px] text-ink-500">
+                        <p className="truncate text-xs text-ink-500">
                           {company.name} · ★ {agent.rating}
                         </p>
                       </div>
-                      <span className="rounded-full bg-white px-2 py-1 text-[9px] font-semibold text-brand-700 ring-1 ring-brand-100">
+                      <span className="rounded-full bg-white px-2 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-100">
                         {agent.responseTime}
                       </span>
                     </div>
                     <div className="mt-2 grid grid-cols-2 gap-1.5">
                       <a
                         href={`tel:${agent.phone.replace(/\s/g, '')}`}
-                        className="inline-flex items-center justify-center gap-1 rounded-lg bg-white py-1.5 text-[10px] font-semibold text-ink-700 ring-1 ring-ink-100 hover:bg-ink-50"
+                        className="inline-flex items-center justify-center gap-1 rounded-lg bg-white py-1.5 text-xs font-semibold text-ink-700 ring-1 ring-ink-100 hover:bg-ink-50"
                       >
                         <Phone className="h-3 w-3" /> Call
                       </a>
                       <a
                         href={`mailto:${agent.email}`}
-                        className="inline-flex items-center justify-center gap-1 rounded-lg bg-white py-1.5 text-[10px] font-semibold text-ink-700 ring-1 ring-ink-100 hover:bg-ink-50"
+                        className="inline-flex items-center justify-center gap-1 rounded-lg bg-white py-1.5 text-xs font-semibold text-ink-700 ring-1 ring-ink-100 hover:bg-ink-50"
                       >
                         <Mail className="h-3 w-3" /> Email
                       </a>
@@ -467,21 +502,21 @@ export default function PropertyDetail() {
                   </div>
                 ) : null}
 
-                <div className="mt-4 grid grid-cols-2 gap-2 text-[10px] text-ink-500">
+                <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-ink-500">
                   <span className="flex items-center gap-1.5">
-                    <Ruler className="h-3.5 w-3.5 text-ink-400" />
+                    <Ruler className="h-3.5 w-3.5 text-ink-500" />
                     Floor {property.floor || 'G'} of {property.totalFloors}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <CalendarClock className="h-3.5 w-3.5 text-ink-400" />
+                    <CalendarClock className="h-3.5 w-3.5 text-ink-500" />
                     Built {property.yearBuilt}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Sparkles className="h-3.5 w-3.5 text-ink-400" />
+                    <Sparkles className="h-3.5 w-3.5 text-ink-500" />
                     {property.furnished}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-ink-400" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-ink-500" />
                     {property.parking} parking
                   </span>
                 </div>
@@ -502,7 +537,7 @@ export default function PropertyDetail() {
               {label}
             </a>
           ))}
-          <span className="ml-auto hidden shrink-0 items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-[10px] font-semibold text-brand-800 sm:flex">
+          <span className="ml-auto hidden shrink-0 items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-800 sm:flex">
             <ShieldCheck className="h-3.5 w-3.5" />
             {property.legal.titleStatus}
           </span>
@@ -512,9 +547,8 @@ export default function PropertyDetail() {
       <section id="overview" className="anchor-offset section bg-white">
         <div className="container-x grid gap-8 lg:grid-cols-[1.4fr_0.6fr]">
           <div>
-            <p className="eyebrow">Overview</p>
             <h2 className="display-3 mt-2">A home built around how you actually live.</h2>
-            <p className="mt-4 text-sm leading-relaxed text-ink-600">{property.description}</p>
+              <p className="mt-4 max-w-prose text-sm leading-relaxed text-ink-600">{property.description}</p>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               {property.highlights.map((highlight) => (
@@ -546,7 +580,7 @@ export default function PropertyDetail() {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold">Want to see the exact layout?</p>
-                <p className="mt-0.5 text-[11px] text-ink-300">
+                <p className="mt-0.5 text-xs text-ink-300">
                   Open the interactive 3D tour and explore every room, furniture layout and floor.
                 </p>
               </div>
@@ -577,22 +611,25 @@ export default function PropertyDetail() {
                 <div className="flex items-center gap-3">
                   <span
                     className="grid h-11 w-11 place-items-center rounded-xl text-sm font-bold text-white"
-                    style={{ backgroundColor: company.accent }}
+                    style={{
+                      backgroundColor: company.accent,
+                      backgroundImage: 'linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35))',
+                    }}
                   >
                     {company.initials}
                   </span>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-400">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
                       Developer
                     </p>
                     <p className="font-display text-sm font-semibold text-ink-950">{company.name}</p>
                   </div>
-                  <ArrowRight className="ml-auto h-4 w-4 text-ink-400" />
+                  <ArrowRight className="ml-auto h-4 w-4 text-ink-500" />
                 </div>
-                <p className="mt-3 line-clamp-3 text-[11px] leading-relaxed text-ink-500">
+                <p className="mt-3 line-clamp-3 max-w-md text-xs leading-relaxed text-ink-500">
                   {company.description}
                 </p>
-                <div className="mt-3 flex items-center gap-3 text-[10px] text-ink-500">
+                <div className="mt-3 flex items-center gap-3 text-xs text-ink-500">
                   <span>★ {company.rating}</span>
                   <span>{company.projects} projects</span>
                   <span>Since {company.founded}</span>
@@ -625,10 +662,120 @@ export default function PropertyDetail() {
                 </span>
                 <div>
                   <p className="text-xs font-semibold text-ink-900">{title}</p>
-                  <p className="mt-0.5 text-[11px] text-ink-500">{detail}</p>
+                  <p className="mt-0.5 text-xs text-ink-500">{detail}</p>
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="surroundings" className="anchor-offset section bg-white">
+        <div className="container-x">
+          <SectionHeading
+            title="What the address means day to day."
+            subtitle="Traffic, the main road, the nearest transport and where the car goes — estimated for this building and its immediate streets."
+          />
+
+          <div className="mt-8 overflow-hidden rounded-xl border border-ink-200 bg-white">
+            <div className="grid divide-y divide-ink-200 md:grid-cols-3 md:divide-x md:divide-y-0">
+              <div className="p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-ink-900">
+                    <Route className="h-4 w-4 text-brand-600" />
+                    Traffic &amp; main road
+                  </span>
+                  <span className="chip">{property.neighborhood.traffic}</span>
+                </div>
+                <dl className="mt-4 space-y-2.5 text-xs">
+                  <div className="flex items-start justify-between gap-3">
+                    <dt className="text-ink-500">Main road</dt>
+                    <dd className="text-right font-semibold text-ink-900">
+                      {property.neighborhood.mainRoadName}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="text-ink-500">Distance</dt>
+                    <dd className="font-semibold text-ink-900">
+                      {property.neighborhood.mainRoadKm} km
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="text-ink-500">Walk to the road</dt>
+                    <dd className="font-semibold text-ink-900">~{roadWalk} min</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="text-ink-500">Peak delay</dt>
+                    <dd className="font-semibold text-ink-900">+{peakDelay}</dd>
+                  </div>
+                </dl>
+                <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-ink-500">
+                  <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-500" />
+                  Typical weekday pattern, not a live traffic feed.
+                </p>
+              </div>
+
+              <div className="p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-ink-900">
+                    <Bus className="h-4 w-4 text-brand-600" />
+                    Nearest transport
+                  </span>
+                  <span className="chip">Transit {property.neighborhood.transitScore}</span>
+                </div>
+                <ul className="mt-4 space-y-3">
+                  {terminals.map((terminal) => (
+                    <li key={terminal.name} className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-ink-900">{terminal.name}</p>
+                        <p className="mt-0.5 text-xs text-ink-500">{terminal.type}</p>
+                      </div>
+                      <span className="shrink-0 text-right text-xs font-medium text-ink-600">
+                        {terminal.km} km
+                        <span className="block text-ink-500">
+                          {terminal.walk ? `${terminal.walk} min walk` : 'drive'}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-ink-900">
+                    <Car className="h-4 w-4 text-brand-600" />
+                    Parking
+                  </span>
+                  <span className="chip">
+                    {property.parking} bay{property.parking === 1 ? '' : 's'}
+                  </span>
+                </div>
+                <dl className="mt-4 space-y-2.5 text-xs">
+                  <div className="flex items-start justify-between gap-3">
+                    <dt className="text-ink-500">On-site</dt>
+                    <dd className="text-right font-semibold text-ink-900">{parkingType}</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="text-ink-500">Visitor parking</dt>
+                    <dd className="font-semibold text-ink-900">
+                      {visitorParking ? 'Yes' : 'Not listed'}
+                    </dd>
+                  </div>
+                </dl>
+                <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-ink-500">
+                  Nearest public parking
+                </p>
+                <ul className="mt-1.5 space-y-1.5 text-xs text-ink-600">
+                  {areaSurroundings.parking.slice(0, 2).map((lot) => (
+                    <li key={lot.name} className="flex items-start justify-between gap-3">
+                      <span className="min-w-0">{lot.name}</span>
+                      <span className="shrink-0 text-ink-500">{lot.km} km</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -650,7 +797,7 @@ export default function PropertyDetail() {
               {isRent ? (
                 <div className="card p-5">
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
                       Cost to move in
                     </p>
                     <span className="chip-gold">Rental</span>
@@ -680,7 +827,7 @@ export default function PropertyDetail() {
                       </dd>
                     </div>
                   </dl>
-                  <p className="mt-4 rounded-xl bg-sand-50 p-3 text-[11px] leading-relaxed text-ink-500">
+                  <p className="mt-4 rounded-xl bg-sand-50 p-3 text-xs leading-relaxed text-ink-500">
                     {payment.note}
                   </p>
                 </div>
@@ -702,7 +849,7 @@ export default function PropertyDetail() {
                                 ? 'Bank mortgage accepted'
                                 : method}
                           </p>
-                          <p className="mt-0.5 text-[11px] leading-relaxed text-ink-500">
+                          <p className="mt-0.5 text-xs leading-relaxed text-ink-500">
                             {method === 'Cash'
                               ? 'Pay in full at contract signing or on transfer.'
                               : method === 'Bank transfer'
@@ -717,7 +864,7 @@ export default function PropertyDetail() {
                   })}
 
                   <div className="rounded-2xl border border-ink-100 bg-white p-4">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-400">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
                       Developer note
                     </p>
                     <p className="mt-1.5 text-xs leading-relaxed text-ink-600">{payment.note}</p>
@@ -737,7 +884,7 @@ export default function PropertyDetail() {
                         Before you pay a deposit
                       </p>
                     </div>
-                    <p className="mt-1.5 text-[11px] leading-relaxed text-brand-800">
+                    <p className="mt-1.5 text-xs leading-relaxed text-brand-800">
                       Have a lawyer check the sale contract, payment schedule and late-handover
                       clause. Betach can introduce you to a verified property lawyer.
                     </p>
@@ -757,7 +904,7 @@ export default function PropertyDetail() {
             {isRent ? (
               <div className="card overflow-hidden">
                 <div className="bg-gradient-to-br from-ink-950 to-ink-800 p-5 text-white">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-300">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-300">
                     Rental snapshot
                   </p>
                   <p className="mt-2 font-display text-4xl font-bold">{formatETB(property.price)}</p>
@@ -780,7 +927,7 @@ export default function PropertyDetail() {
                     <span className="text-ink-500">Available</span>
                     <span className="font-semibold text-brand-700">Now</span>
                   </div>
-                  <p className="rounded-xl bg-sand-50 p-3 text-[11px] leading-relaxed text-ink-500">
+                  <p className="rounded-xl bg-sand-50 p-3 text-xs leading-relaxed text-ink-500">
                     Rent is paid by bank transfer or cash with receipts. Tenants are encouraged to
                     register the lease and keep a signed inventory of fixtures.
                   </p>
@@ -820,7 +967,7 @@ export default function PropertyDetail() {
                 <span className="chip-brand">{property.utilities.water.daysPerWeek} days/week</span>
               </div>
               <h3 className="mt-3 font-display text-base font-semibold text-ink-950">Water supply</h3>
-              <p className="mt-1 text-[11px] text-ink-500">{property.utilities.water.source}</p>
+              <p className="mt-1 text-xs text-ink-500">{property.utilities.water.source}</p>
               <div className="mt-4">
                 <MetricBar
                   label="Reliability score"
@@ -828,21 +975,21 @@ export default function PropertyDetail() {
                   hint={scoreLabel(property.utilities.water.reliability)}
                 />
               </div>
-              <div className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
+              <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
                 <div className="rounded-lg bg-ink-50 p-2.5">
-                  <p className="text-ink-400">Reserve tank</p>
+                  <p className="text-ink-500">Reserve tank</p>
                   <p className="mt-0.5 font-semibold text-ink-900">
                     {formatNumber(property.utilities.water.tankLiters)} L
                   </p>
                 </div>
                 <div className="rounded-lg bg-ink-50 p-2.5">
-                  <p className="text-ink-400">Supply days</p>
+                  <p className="text-ink-500">Supply days</p>
                   <p className="mt-0.5 font-semibold text-ink-900">
                     {property.utilities.water.daysPerWeek} / week
                   </p>
                 </div>
               </div>
-              <p className="mt-3 text-[11px] leading-relaxed text-ink-500">
+              <p className="mt-3 text-xs leading-relaxed text-ink-500">
                 {property.utilities.water.note}
               </p>
             </div>
@@ -859,7 +1006,7 @@ export default function PropertyDetail() {
                 </span>
               </div>
               <h3 className="mt-3 font-display text-base font-semibold text-ink-950">Electricity & backup</h3>
-              <p className="mt-1 text-[11px] text-ink-500">
+              <p className="mt-1 text-xs text-ink-500">
                 {property.utilities.power.inverter ? 'Grid + generator + inverter backup' : 'Grid + building generator'}
               </p>
               <div className="mt-4">
@@ -869,21 +1016,21 @@ export default function PropertyDetail() {
                   hint={`${property.utilities.power.loadShedding} load-shedding risk`}
                 />
               </div>
-              <div className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
+              <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
                 <div className="rounded-lg bg-ink-50 p-2.5">
-                  <p className="text-ink-400">Generator</p>
+                  <p className="text-ink-500">Generator</p>
                   <p className="mt-0.5 font-semibold text-ink-900">
                     {property.utilities.power.generator ? 'Installed' : 'None'}
                   </p>
                 </div>
                 <div className="rounded-lg bg-ink-50 p-2.5">
-                  <p className="text-ink-400">Inverter</p>
+                  <p className="text-ink-500">Inverter</p>
                   <p className="mt-0.5 font-semibold text-ink-900">
                     {property.utilities.power.inverter ? 'Yes' : 'No'}
                   </p>
                 </div>
               </div>
-              <p className="mt-3 text-[11px] leading-relaxed text-ink-500">
+              <p className="mt-3 text-xs leading-relaxed text-ink-500">
                 {property.utilities.power.note}
               </p>
             </div>
@@ -896,7 +1043,7 @@ export default function PropertyDetail() {
                 <span className="chip">Connected</span>
               </div>
               <h3 className="mt-3 font-display text-base font-semibold text-ink-950">Connectivity & building services</h3>
-              <p className="mt-1 text-[11px] text-ink-500">Internet, lifts, security and waste</p>
+              <p className="mt-1 text-xs text-ink-500">Internet, lifts, security and waste</p>
               <div className="mt-4 space-y-2 text-xs">
                 <div className="flex items-center justify-between gap-2 rounded-lg bg-ink-50 px-2.5 py-2">
                   <span className="flex items-center gap-1.5 text-ink-500">
@@ -925,7 +1072,7 @@ export default function PropertyDetail() {
                   <span className="text-right font-semibold text-ink-900">{property.utilities.waste}</span>
                 </div>
               </div>
-              <p className="mt-3 text-[11px] leading-relaxed text-ink-500">
+              <p className="mt-3 text-xs leading-relaxed text-ink-500">
                 Service charges cover shared systems. Confirm the current amount and history before
                 signing.
               </p>
@@ -960,32 +1107,32 @@ export default function PropertyDetail() {
                   <MetricBar label="Walk score" value={property.neighborhood.walkScore} hint={scoreLabel(property.neighborhood.walkScore)} />
                   <MetricBar label="Transit score" value={property.neighborhood.transitScore} hint={scoreLabel(property.neighborhood.transitScore)} />
                 </div>
-                <div className="mt-4 grid grid-cols-3 gap-2 text-center text-[11px]">
+                <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
                   <div className="rounded-lg bg-ink-50 p-2.5">
-                    <p className="text-ink-400">Main road</p>
+                    <p className="text-ink-500">Main road</p>
                     <p className="mt-0.5 font-semibold text-ink-900">
                       {property.neighborhood.mainRoadKm} km
                     </p>
                   </div>
                   <div className="rounded-lg bg-ink-50 p-2.5">
-                    <p className="text-ink-400">Traffic</p>
+                    <p className="text-ink-500">Traffic</p>
                     <p className="mt-0.5 font-semibold text-ink-900">
                       {property.neighborhood.traffic}
                     </p>
                   </div>
                   <div className="rounded-lg bg-ink-50 p-2.5">
-                    <p className="text-ink-400">Main road</p>
+                    <p className="text-ink-500">Main road</p>
                     <p className="mt-0.5 truncate font-semibold text-ink-900">
                       {property.neighborhood.mainRoadName}
                     </p>
                   </div>
                 </div>
-                <div className="mt-4 rounded-xl bg-brand-50 p-3 ring-1 ring-brand-100">
+                <div className="mt-4 border-t border-ink-100 pt-3">
                   <p className="flex items-center gap-1.5 text-xs font-semibold text-brand-900">
                     <MapPin className="h-3.5 w-3.5" />
                     Can I get around?
                   </p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-brand-800">{verdict}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-brand-800">{verdict}</p>
                 </div>
               </div>
 
@@ -1000,7 +1147,7 @@ export default function PropertyDetail() {
                         </span>
                         <div>
                           <p className="text-xs font-medium text-ink-800">{trip.to}</p>
-                          <p className="text-[10px] text-ink-400">{trip.km} km · {trip.mode}</p>
+                          <p className="text-xs text-ink-500">{trip.km} km · {trip.mode}</p>
                         </div>
                       </div>
                       <span className="text-xs font-semibold text-ink-900">{trip.minutes} min</span>
@@ -1026,16 +1173,16 @@ export default function PropertyDetail() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-semibold text-ink-900">{amenity.name}</p>
-                      <p className="mt-0.5 text-[10px] uppercase tracking-wider text-ink-400">
+                      <p className="mt-0.5 text-xs uppercase tracking-wider text-ink-500">
                         {amenity.category}
                       </p>
                     </div>
-                    <span className="shrink-0 text-right text-[10px] font-medium text-ink-500">
+                    <span className="shrink-0 text-right text-xs font-medium text-ink-500">
                       {amenity.km} km
                       {amenity.walk ? (
-                        <span className="block text-ink-400">{amenity.walk} min walk</span>
+                        <span className="block text-ink-500">{amenity.walk} min walk</span>
                       ) : (
-                        <span className="block text-ink-400">drive</span>
+                        <span className="block text-ink-500">drive</span>
                       )}
                     </span>
                   </div>
@@ -1065,7 +1212,7 @@ export default function PropertyDetail() {
                       <ShieldCheck className="h-5 w-5" />
                     </span>
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-400">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
                         Title status
                       </p>
                       <p className="font-display text-base font-semibold text-ink-950">
@@ -1077,19 +1224,19 @@ export default function PropertyDetail() {
                     <CheckCircle2 className="h-3 w-3" /> Verified
                   </span>
                 </div>
-                <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                  <div className="rounded-lg bg-ink-50 p-3">
-                    <p className="text-[10px] text-ink-400">Ownership type</p>
+                <div className="mt-4 grid gap-3 border-t border-ink-100 pt-3 sm:grid-cols-2">
+                  <div>
+                    <p className="text-xs text-ink-500">Ownership type</p>
                     <p className="mt-0.5 text-xs font-semibold text-ink-900">{property.legal.ownership}</p>
                   </div>
-                  <div className="rounded-lg bg-ink-50 p-3">
-                    <p className="text-[10px] text-ink-400">Location</p>
+                  <div>
+                    <p className="text-xs text-ink-500">Location</p>
                     <p className="mt-0.5 text-xs font-semibold text-ink-900">
                       {property.location.subcity}
                     </p>
                   </div>
                 </div>
-                <p className="mt-3 text-[11px] leading-relaxed text-ink-500">{property.legal.note}</p>
+                <p className="mt-3 text-xs leading-relaxed text-ink-500">{property.legal.note}</p>
               </div>
 
               <div className="card p-5">
@@ -1117,7 +1264,7 @@ export default function PropertyDetail() {
                     </span>
                   ))}
                 </div>
-                <p className="mt-3 rounded-lg bg-gold-100 p-3 text-[11px] leading-relaxed text-gold-700">
+                <p className="mt-3 rounded-lg bg-gold-100 p-3 text-xs leading-relaxed text-gold-700">
                   General guidance, not legal advice. Always have an independent Ethiopian lawyer
                   verify the title and review the contract before you pay a deposit.
                 </p>
@@ -1130,20 +1277,20 @@ export default function PropertyDetail() {
                   <h3 className="font-display text-base font-semibold text-ink-950">
                     Verified property lawyers
                   </h3>
-                  <Link to="/lawyers" className="text-[11px] font-semibold text-brand-700 hover:text-brand-800">
+                  <Link to="/lawyers" className="text-xs font-semibold text-brand-700 hover:text-brand-800">
                     View all
                   </Link>
                 </div>
-                <div className="mt-3 space-y-3">
+                <div className="mt-3 divide-y divide-ink-100">
                   {propertyLawyers.map((lawyer) => (
-                    <div key={lawyer.id} className="rounded-xl border border-ink-100 p-3">
+                    <div key={lawyer.id} className="py-3 first:pt-0 last:pb-0">
                       <div className="flex items-center gap-3">
                         <img src={lawyer.photo} alt={lawyer.name} className="h-11 w-11 rounded-full object-cover" />
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-semibold text-ink-900">{lawyer.name}</p>
-                          <p className="truncate text-[10px] text-ink-500">{lawyer.firm}</p>
-                          <div className="mt-1 flex items-center gap-2 text-[10px] text-ink-500">
-                            <span className="font-semibold text-gold-600">★ {lawyer.rating}</span>
+                          <p className="truncate text-xs text-ink-500">{lawyer.firm}</p>
+                          <div className="mt-1 flex items-center gap-2 text-xs text-ink-500">
+                            <span className="font-semibold text-gold-700">★ {lawyer.rating}</span>
                             <span>{lawyer.experience} yrs</span>
                             <span>{lawyer.location}</span>
                           </div>
@@ -1151,7 +1298,7 @@ export default function PropertyDetail() {
                       </div>
                       <div className="mt-2 flex flex-wrap gap-1">
                         {lawyer.specialties.slice(0, 2).map((item) => (
-                          <span key={item} className="chip text-[10px]">
+                          <span key={item} className="chip text-xs">
                             {item}
                           </span>
                         ))}
@@ -1160,13 +1307,13 @@ export default function PropertyDetail() {
                         <button
                           type="button"
                           onClick={() => contactLawyer(lawyer)}
-                          className="rounded-lg bg-ink-900 py-1.5 text-[10px] font-semibold text-white hover:bg-ink-800"
+                          className="rounded-lg bg-ink-900 py-1.5 text-xs font-semibold text-white hover:bg-ink-800"
                         >
                           Book consultation
                         </button>
                         <a
                           href={`tel:${lawyer.phone.replace(/\s/g, '')}`}
-                          className="inline-flex items-center justify-center gap-1 rounded-lg border border-ink-200 py-1.5 text-[10px] font-semibold text-ink-700 hover:bg-ink-50"
+                          className="inline-flex items-center justify-center gap-1 rounded-lg border border-ink-200 py-1.5 text-xs font-semibold text-ink-700 hover:bg-ink-50"
                         >
                           <Phone className="h-3 w-3" /> Call
                         </a>
@@ -1174,7 +1321,7 @@ export default function PropertyDetail() {
                     </div>
                   ))}
                 </div>
-                <p className="mt-3 text-[10px] leading-relaxed text-ink-400">
+                <p className="mt-3 text-xs leading-relaxed text-ink-500">
                   Fees from {propertyLawyers[0]?.consultationFee}. Betach does not take a cut of
                   legal fees.
                 </p>
@@ -1183,7 +1330,7 @@ export default function PropertyDetail() {
               <div className="mt-4 rounded-2xl bg-ink-950 p-5 text-white">
                 <ShieldCheck className="h-5 w-5 text-brand-300" />
                 <p className="mt-2 font-display text-sm font-semibold">Not sure what to ask?</p>
-                <p className="mt-1 text-[11px] leading-relaxed text-ink-300">
+                <p className="mt-1 text-xs leading-relaxed text-ink-300">
                   Read our plain-language guide to Ethiopian title checks, contracts, taxes and
                   off-plan purchases.
                 </p>
@@ -1216,7 +1363,7 @@ export default function PropertyDetail() {
                     </span>
                     <h3 className="mt-2 font-display text-lg font-semibold text-ink-950">{agent.name}</h3>
                     <p className="text-xs text-ink-500">{agent.title} · {company.name}</p>
-                    <p className="mt-2 text-[11px] leading-relaxed text-ink-500">{agent.bio}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-ink-500">{agent.bio}</p>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       <span className="chip">★ {agent.rating} · {agent.reviews} reviews</span>
                       <span className="chip">Replies {agent.responseTime}</span>
@@ -1242,31 +1389,34 @@ export default function PropertyDetail() {
                 <div className="flex items-center gap-3">
                   <span
                     className="grid h-12 w-12 place-items-center rounded-xl text-sm font-bold text-white"
-                    style={{ backgroundColor: company.accent }}
+                    style={{
+                      backgroundColor: company.accent,
+                      backgroundImage: 'linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35))',
+                    }}
                   >
                     {company.initials}
                   </span>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-400">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
                       Developer
                     </p>
                     <h3 className="font-display text-lg font-semibold text-ink-950">{company.name}</h3>
-                    <p className="text-[11px] text-ink-500">{company.tagline}</p>
+                    <p className="text-xs text-ink-500">{company.tagline}</p>
                   </div>
                 </div>
-                <p className="mt-3 text-[11px] leading-relaxed text-ink-500">{company.description}</p>
+                <p className="mt-3 max-w-md text-xs leading-relaxed text-ink-500">{company.description}</p>
                 <div className="mt-4 grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-lg bg-sand-50 p-2.5">
                     <p className="font-display text-lg font-semibold text-ink-900">{company.projects}</p>
-                    <p className="text-[10px] text-ink-500">Projects</p>
+                    <p className="text-xs text-ink-500">Projects</p>
                   </div>
                   <div className="rounded-lg bg-sand-50 p-2.5">
                     <p className="font-display text-lg font-semibold text-ink-900">{company.rating}</p>
-                    <p className="text-[10px] text-ink-500">Rating</p>
+                    <p className="text-xs text-ink-500">Rating</p>
                   </div>
                   <div className="rounded-lg bg-sand-50 p-2.5">
                     <p className="font-display text-lg font-semibold text-ink-900">{company.founded}</p>
-                    <p className="text-[10px] text-ink-500">Founded</p>
+                    <p className="text-xs text-ink-500">Founded</p>
                   </div>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-1.5">

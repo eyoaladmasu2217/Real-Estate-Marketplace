@@ -78,7 +78,7 @@ export default function Navbar() {
           >
             <Heart className="h-[18px] w-[18px]" />
             {count > 0 ? (
-              <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand-600 px-1 text-[9px] font-bold text-white">
+              <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand-600 px-1 text-xs font-bold text-white">
                 {count}
               </span>
             ) : null}
@@ -120,7 +120,7 @@ export default function Navbar() {
           >
             <Heart className="h-[18px] w-[18px]" />
             {count > 0 ? (
-              <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand-600 px-1 text-[9px] font-bold text-white">
+              <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand-600 px-1 text-xs font-bold text-white">
                 {count}
               </span>
             ) : null}

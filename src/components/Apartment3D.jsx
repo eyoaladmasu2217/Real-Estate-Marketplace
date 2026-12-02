@@ -451,7 +451,7 @@ function Room({ room, layout, selected, hovered, onHover, onSelect, furniture, n
 
       {(highlighted || selected === room.id) && (
         <Html center distanceFactor={18} position={[0, 1.7, 0]} zIndexRange={[30, 10]}>
-          <div className="pointer-events-none whitespace-nowrap rounded-full bg-ink-950/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wide text-white shadow-xl ring-1 ring-white/15">
+          <div className="pointer-events-none whitespace-nowrap rounded-full bg-ink-950/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-white shadow-xl ring-1 ring-white/15">
             {room.name}
           </div>
         </Html>
@@ -565,13 +565,13 @@ function Building({ property, night }) {
         position={[width / 2 + 1.4, selectedY + 0.2, depth / 2]}
         zIndexRange={[30, 10]}
       >
-        <div className="pointer-events-none whitespace-nowrap rounded-full bg-brand-600 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-xl ring-2 ring-white/20">
+        <div className="pointer-events-none whitespace-nowrap rounded-full bg-brand-600 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-xl ring-2 ring-white/20">
           Your home · floor {property.floor}
         </div>
       </Html>
 
       <Html center distanceFactor={22} position={[0, 1.7, depth / 2 + 2.6]} zIndexRange={[30, 10]}>
-        <div className="pointer-events-none whitespace-nowrap rounded-full bg-ink-950/90 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wide text-white ring-1 ring-white/15">
+        <div className="pointer-events-none whitespace-nowrap rounded-full bg-ink-950/90 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white ring-1 ring-white/15">
           Shops · café · lobby
         </div>
       </Html>
@@ -685,7 +685,7 @@ export default function Apartment3D({ property }) {
                 type="button"
                 onClick={() => setMode('apartment')}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold transition',
+                  'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition',
                   mode === 'apartment'
                     ? 'bg-white text-ink-950'
                     : 'text-white/75 hover:text-white',
@@ -699,7 +699,7 @@ export default function Apartment3D({ property }) {
                   type="button"
                   onClick={() => setMode('building')}
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold transition',
+                    'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition',
                     mode === 'building' ? 'bg-white text-ink-950' : 'text-white/75 hover:text-white',
                   )}
                 >
@@ -747,10 +747,10 @@ export default function Apartment3D({ property }) {
           </div>
 
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3">
-            <span className="rounded-full bg-ink-950/60 px-2.5 py-1 text-[10px] font-medium text-white/80 backdrop-blur">
+            <span className="rounded-full bg-ink-950/60 px-2.5 py-1 text-xs font-medium text-white/80 backdrop-blur">
               Drag to rotate · scroll to zoom
             </span>
-            <span className="rounded-full bg-ink-950/60 px-2.5 py-1 text-[10px] font-medium text-white/80 backdrop-blur">
+            <span className="rounded-full bg-ink-950/60 px-2.5 py-1 text-xs font-medium text-white/80 backdrop-blur">
               {mode === 'building'
                 ? `${property.totalFloors} floors · your floor ${property.floor}`
                 : `Floor ${property.floor || 'G'} · ${layout.label}`}
@@ -762,12 +762,12 @@ export default function Apartment3D({ property }) {
           {mode === 'apartment' ? (
             <>
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-300">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-300">
                   Room explorer
                 </p>
-                <h4 className="mt-1 font-display text-lg font-semibold text-white">
+                <h3 className="mt-1 font-display text-lg font-semibold text-white">
                   {activeRoom.name}
-                </h4>
+                </h3>
                 <p className="mt-1 text-xs leading-relaxed text-ink-300">{activeRoom.detail}</p>
 
                 <div className="mt-4 grid grid-cols-2 gap-1.5">
@@ -779,7 +779,7 @@ export default function Apartment3D({ property }) {
                       onMouseEnter={() => setHoveredRoom(room.id)}
                       onMouseLeave={() => setHoveredRoom(null)}
                       className={cn(
-                        'rounded-lg px-2.5 py-2 text-left text-[10px] font-medium leading-tight transition',
+                        'rounded-lg px-2.5 py-2 text-left text-xs font-medium leading-tight transition',
                         selectedRoom === room.id
                           ? 'bg-brand-600 text-white'
                           : 'bg-white/5 text-ink-200 ring-1 ring-white/5 hover:bg-white/10',
@@ -791,7 +791,7 @@ export default function Apartment3D({ property }) {
                 </div>
               </div>
 
-              <div className="mt-4 space-y-2 border-t border-white/10 pt-3 text-[11px] text-ink-300">
+              <div className="mt-4 space-y-2 border-t border-white/10 pt-3 text-xs text-ink-300">
                 <p className="flex items-center gap-2">
                   <View className="h-3.5 w-3.5 text-brand-300" />
                   {layout.orientation} · {layout.view}
@@ -804,7 +804,7 @@ export default function Apartment3D({ property }) {
                   <Box className="h-3.5 w-3.5 text-brand-300" />
                   {layout.rooms.length} mapped spaces · {property.area} m² listed
                 </p>
-                <p className="pt-1 text-[10px] leading-relaxed text-ink-400">
+                <p className="pt-1 text-xs leading-relaxed text-ink-400">
                   Indicative 3D model based on this unit’s floor plan. Final finishes and dimensions
                   are confirmed at handover.
                 </p>
@@ -813,18 +813,18 @@ export default function Apartment3D({ property }) {
           ) : (
             <div className="flex h-full flex-col justify-between">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-300">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-300">
                   Building explorer
                 </p>
-                <h4 className="mt-1 font-display text-lg font-semibold text-white">
+                <h3 className="mt-1 font-display text-lg font-semibold text-white">
                   {property.title}
-                </h4>
+                </h3>
                 <p className="mt-1 text-xs leading-relaxed text-ink-300">
                   Your unit is highlighted on floor {property.floor} of {property.totalFloors}.
                   Ground-floor shops, cafés and the lobby sit below you.
                 </p>
 
-                <dl className="mt-4 space-y-2.5 text-[11px]">
+                <dl className="mt-4 space-y-2.5 text-xs">
                   {[
                     ['Floor', `${property.floor} of ${property.totalFloors}`],
                     ['View', layout.view],
@@ -843,7 +843,7 @@ export default function Apartment3D({ property }) {
                 </dl>
               </div>
 
-              <div className="mt-4 rounded-xl bg-brand-600/15 p-3 text-[11px] leading-relaxed text-brand-100 ring-1 ring-brand-500/20">
+              <div className="mt-4 rounded-xl bg-brand-600/15 p-3 text-xs leading-relaxed text-brand-100 ring-1 ring-brand-500/20">
                 Switch back to the apartment to walk the layout room by room, toggle furniture and
                 check the exact floor and orientation.
               </div>
