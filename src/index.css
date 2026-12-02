@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #ecfdf7;
+  --color-brand-100: #d1faec;
+  --color-brand-200: #a7f3d9;
+  --color-brand-300: #6ee7bf;
+  --color-brand-400: #34d3a3;
+  --color-brand-500: #10b981;
+  --color-brand-600: #0d9668;
+  --color-brand-700: #0b7a57;
+  --color-brand-800: #0c6147;
+  --color-brand-900: #0b503c;
+  --color-brand-950: #052e23;
+
+  --color-ink-50: #f4f7fa;
+  --color-ink-100: #e6edf4;
+  --color-ink-200: #cbd9e6;
+  --color-ink-300: #a3bdd1;
+  --color-ink-400: #749ab8;
+  --color-ink-500: #527d9d;
+  --color-ink-600: #3f6483;
+  --color-ink-700: #34506a;
+  --color-ink-800: #223a4f;
+  --color-ink-900: #0b1f33;
+  --color-ink-950: #061523;
+
+  --color-gold-100: #fdf5dc;
+  --color-gold-200: #fae9b0;
+  --color-gold-300: #f6d77c;
+  --color-gold-400: #f2c14e;
+  --color-gold-500: #e9b44c;
+  --color-gold-600: #d99a2b;
+  --color-gold-700: #b47a1e;
+
+  --color-sand-50: #faf9f6;
+  --color-sand-100: #f4f2ec;
+  --color-sand-200: #e9e5da;
+}
